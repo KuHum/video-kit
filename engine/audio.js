@@ -42,9 +42,9 @@ function voiceS(ac,dest,e,when,NB){
  else if(e.type==='boing'){const o=ac.createOscillator(),l=ac.createOscillator(),lg=ac.createGain();o.frequency.setValueAtTime(220,when);o.frequency.exponentialRampToValueAtTime(560,when+.12);o.frequency.exponentialRampToValueAtTime(240,when+.5);l.frequency.value=18;lg.gain.value=14;l.connect(lg);lg.connect(o.frequency);o.connect(g);env(g,when,.01,.5,.3);o.start(when);l.start(when);o.stop(when+.6);l.stop(when+.6)}}
 /* schedule everything from time `from` (seconds on master audio); out: {m:musicBus, s:sfxBus} */
 function scheduleAll(ac,bus,from,withMusic=true,withSfx=true,t0=ac.currentTime+.05,to=DUR){
- const NB=mkNoise(ac);const at=t=>t0+(t-from);
+ const NB=mkNoise(ac);const at=t=>t0+Math.max(0,t-from);
  if(withMusic){for(const e of MUS){if(e.t<from-.01)continue;if(e.t>to+.01)break;voiceM(ac,bus.m,e,at(e.t),NB)}
-  const mg=bus.mg,te=Math.min(DUR,to);mg.gain.setValueAtTime(duckAt(from),t0);for(let t=Math.ceil(from*20)/20;t<=te;t+=.05)mg.gain.linearRampToValueAtTime(duckAt(t),at(t))}
+  const mg=bus.mg,te=Math.min(DUR,to);mg.gain.setValueAtTime(duckAt(from),t0);for(let t=Math.max(from,Math.ceil(from*20)/20);t<=te;t+=.05)mg.gain.linearRampToValueAtTime(duckAt(t),at(t))}
  if(withSfx){for(const e of FX){if(e.t<from-.01)continue;if(e.t>to+.01)break;voiceS(ac,bus.s,e,at(e.t),NB)}}}
 /* render a stem for [a,b) seconds (chunked so long videos stay light); 4 s pre-roll lets notes ring across chunk edges */
 async function renderStemRange(which,a,b){
