@@ -46,7 +46,7 @@ What happens:
 2. The workflow runs on `ubuntu-latest`: installs ffmpeg, Python dependencies and
    Chromium, renders every chapter with 4 parallel workers, builds the player page,
    checks the file with `ffprobe` and `ebur128`, and uploads everything as an artifact.
-3. The command waits, downloads the artifact, copies the MP4, the 720p copy, the
+3. The command waits, downloads the artifact, copies the MP4, the thumbnail and the
    thumbnail and the player page into `projects/my-article/out/`, then runs `verify`.
 
 Useful options:
@@ -130,7 +130,7 @@ If GitHub is unavailable, render locally with as many workers as the machine can
 sustain:
 
 ```bash
-python3 tools/kit.py render projects/my-article --workers 1 --small
+python3 tools/kit.py render projects/my-article --workers 1
 ```
 
 On 2 cores expect roughly 1 frame per second at 1080p. Interrupted renders resume:

@@ -267,7 +267,7 @@ def cmd_render(a):
     def work(j):
         k, c, f0, f1, out, hp, h, _ = j
         t0 = time.time()
-        r = subprocess.run([sys.executable, os.path.join(TOOLS, 'render_chunk.py'), html, str(f0), str(f1), out, str(a.crf)])
+        r = subprocess.run([sys.executable, os.path.join(TOOLS, 'render_chunk.py'), html, str(f0), str(f1), out, '18'])
         if r.returncode: raise RuntimeError('render failed for ' + c['id'])
         open(hp, 'w').write(h); say('  %s done (%d frames, %.0f s)' % (c['id'], f1 - f0, time.time() - t0))
     with ThreadPoolExecutor(max_workers=workers) as ex: list(ex.map(work, todo))
@@ -295,15 +295,18 @@ def cmd_render(a):
     # join + mux
     lst = os.path.join(P.work, 'concat.txt'); open(lst, 'w').write(''.join("file '%s'\n" % j[4] for j in jobs))
     vid = os.path.join(P.work, 'video.mp4'); run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', lst, '-c', 'copy', vid])
+    if a.master:
+        mst = os.path.join(P.out, P.name + '-1080.mp4'); tmp = mst + '.part.mp4'
+        run(['ffmpeg', '-y', '-loglevel', 'error', '-i', vid, '-i', fin, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-t', '%f' % D, '-movflags', '+faststart', tmp])
+        os.rename(tmp, mst)
+        say('Master (1080p): %s  (%.1f MB)' % (os.path.relpath(mst), os.path.getsize(mst) / 1e6))
     final = os.path.join(P.out, P.name + '.mp4'); tmp = final + '.part.mp4'
-    run(['ffmpeg', '-y', '-loglevel', 'error', '-i', vid, '-i', fin, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-t', '%f' % D, '-movflags', '+faststart', tmp])
+    run(['ffmpeg', '-y', '-loglevel', 'error', '-i', vid, '-i', fin, '-map', '0:v', '-map', '1:a',
+         '-c:v', 'libx264', '-preset', 'veryfast', '-crf', str(a.crf), '-vf', 'scale=1280:720',
+         '-c:a', 'aac', '-b:a', '96k', '-ar', '48000', '-t', '%f' % D, '-movflags', '+faststart', tmp])
     os.rename(tmp, final)
     pr = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'stream=codec_name,width,height,r_frame_rate,duration', '-of', 'csv=p=0', final], capture_output=True, text=True).stdout.strip().replace('\n', ' | ')
     say('\nDONE: %s  (%.1f MB)\n  ffprobe: %s\n  loudness before final pass: %s LUFS, true peak %s dBTP -> -14 LUFS / -1.5 dBTP' % (os.path.relpath(final), os.path.getsize(final) / 1e6, pr, j['input_i'], j['input_tp']))
-    if a.small:
-        sm = os.path.join(P.out, P.name + '-small.mp4'); tmp = sm + '.part.mp4'
-        run(['ffmpeg', '-y', '-loglevel', 'error', '-i', final, '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '27', '-vf', 'scale=1280:720', '-c:a', 'aac', '-b:a', '128k', '-movflags', '+faststart', tmp]); os.rename(tmp, sm)
-        say('  smaller copy (720p): %s  (%.1f MB)' % (os.path.relpath(sm), os.path.getsize(sm) / 1e6))
     cmd_thumb(argparse.Namespace(project=a.project, time=None, title=None))
 
 def cmd_thumb(a):
@@ -329,7 +332,7 @@ def cmd_verify(a):
     dur = float(info.get('format', {}).get('duration', 0) or 0)
     bad = []
     if v.get('codec_name') != 'h264': bad.append('video codec is %s, expected h264' % v.get('codec_name'))
-    if (v.get('width'), v.get('height')) != (1920, 1080): bad.append('frame is %sx%s, expected 1920x1080' % (v.get('width'), v.get('height')))
+    if (v.get('width'), v.get('height')) not in ((1920, 1080), (1280, 720)): bad.append('frame is %sx%s, expected 1280x720 (or 1920x1080 for a master)' % (v.get('width'), v.get('height')))
     if v.get('r_frame_rate') not in ('30/1', '30'): bad.append('frame rate is %s, expected 30' % v.get('r_frame_rate'))
     if au.get('codec_name') != 'aac': bad.append('audio codec is %s, expected aac' % au.get('codec_name'))
     if abs(dur - T['duration']) > .25: bad.append('duration %.2f s vs voiceover %.2f s' % (dur, T['duration']))
@@ -343,7 +346,7 @@ def cmd_verify(a):
     if bad:
         for b in bad: say('FAIL:      ' + b)
         sys.exit(1)
-    say('Structure: OK (h264 1920x1080 30 fps, aac, duration within %.2f s)' % abs(dur - T['duration']))
+    say('Structure: OK (h264 %sx%s 30 fps, aac, duration within %.2f s)' % (v.get('width'), v.get('height'), abs(dur - T['duration'])))
     if lufs is not None and abs(lufs + 14) > 1.0: say('WARNING:   loudness is %.1f LUFS; target is -14 LUFS.' % lufs)
     if peak is not None and peak > -1.0: say('WARNING:   true peak is %.1f dBTP; target is -1.5 dBTP or lower.' % peak)
 
@@ -577,7 +580,7 @@ def main():
     s.set_defaults(f=lambda a: sys.exit(__import__('selftest').main([a.project])))
     s = sp.add_parser('preview'); s.add_argument('project'); s.add_argument('--chapter'); s.add_argument('--scene'); s.set_defaults(f=cmd_preview)
     s = sp.add_parser('build'); s.add_argument('project'); s.set_defaults(f=cmd_build)
-    s = sp.add_parser('render'); s.add_argument('project'); s.add_argument('--chapters', help='e.g. 1,2 (default: all)'); s.add_argument('--workers', type=int, default=0, help='parallel chapters; 0 = auto (1 on 2 cores, up to 4)'); s.add_argument('--crf', default='20'); s.add_argument('--force', action='store_true'); s.add_argument('--small', action='store_true', help='also write a 720p smaller copy'); s.set_defaults(f=cmd_render)
+    s = sp.add_parser('render'); s.add_argument('project'); s.add_argument('--chapters', help='e.g. 1,2 (default: all)'); s.add_argument('--workers', type=int, default=0, help='parallel chapters; 0 = auto (1 on 2 cores, up to 4)'); s.add_argument('--crf', default='24', help='quality of the delivered 720p file (lower = bigger/better)'); s.add_argument('--master', action='store_true', help='also write a 1080p master (<name>-1080.mp4)'); s.add_argument('--force', action='store_true'); s.add_argument('--small', action='store_true', help=argparse.SUPPRESS); s.set_defaults(f=cmd_render)
     s = sp.add_parser('thumb'); s.add_argument('project'); s.add_argument('--time', type=float); s.add_argument('--title'); s.set_defaults(f=cmd_thumb)
     s = sp.add_parser('verify', help='probe the finished MP4: codecs, duration, loudness'); s.add_argument('project'); s.set_defaults(f=cmd_verify)
     s = sp.add_parser('plan', help='split the chapters across parallel scene writers and write their briefs'); s.add_argument('project'); s.add_argument('--writers', type=int, default=4); s.add_argument('--force', action='store_true'); s.set_defaults(f=cmd_plan)
@@ -587,7 +590,7 @@ def main():
     for name, helptext in (('render', 'render the master on GitHub Actions'), ('preview', 'render contact sheets on GitHub Actions')):
         s = cs.add_parser(name, help=helptext); s.add_argument('project'); s.add_argument('--push', action='store_true', help='commit the kit and push before submitting'); s.add_argument('--yes', action='store_true', help=argparse.SUPPRESS); s.add_argument('--no-wait', action='store_true'); s.add_argument('--dry-run', action='store_true'); s.add_argument('--timeout', type=int, default=90, help='minutes to wait')
         if name == 'render':
-            s.add_argument('--chapters', default='all'); s.add_argument('--workers', type=int, default=4); s.add_argument('--crf', default='18')
+            s.add_argument('--chapters', default='all'); s.add_argument('--workers', type=int, default=4); s.add_argument('--crf', default='24')
         else: s.add_argument('--chapter', default='')
         s.set_defaults(f=cmd_cloud, cloud_cmd=name)
     a = ap.parse_args()

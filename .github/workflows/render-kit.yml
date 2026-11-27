@@ -32,8 +32,8 @@ on:
         description: Chapters rendered in parallel (runner has 4 cores)
         default: "4"
       crf:
-        description: H.264 quality, lower is bigger/better
-        default: "18"
+        description: 720p quality (crf), lower is bigger/better
+        default: "24"
 
 permissions:
   contents: read
@@ -136,8 +136,7 @@ jobs:
           cd "$KIT_DIR"
           python tools/kit.py render "${{ inputs.project }}" \
             --workers "${{ inputs.workers }}" \
-            --crf "${{ inputs.crf }}" \
-            --small
+            --crf "${{ inputs.crf }}"
 
       - name: Build the player page
         if: inputs.mode == 'render'

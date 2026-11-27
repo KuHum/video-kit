@@ -47,7 +47,8 @@
 | "Mixing audio…" never finishes, or the step times out | Long videos used to schedule every cue in every 120-second chunk. `engine/audio.js` now bounds each chunk, and `python3 tools/kit.py selftest <project>` proves it in seconds. If the mix is still slow, the stems are the cause — raise the workflow timeout rather than the video length. |
 | `RangeError: ... setValueAtTime ... finite non-negative number` while mixing | A cue sat exactly on a chunk boundary and was scheduled at a negative time. The engine clamps now; if it reappears, check `at=t=>t0+Math.max(0,t-from)` in `engine/audio.js`. |
 | A failed cloud render seems to redraw every chapter | Rendered chapters are cached by engine+timing+scene hash. If the run failed before the cache save step (e.g. at `check`), there was nothing to save. Prefer re-running the same workflow instead of editing scenes between attempts. |
-| File over an upload limit | Use the `--small` copy, or re-encode: `ffmpeg -i in.mp4 -vf scale=1280:-2 -crf 28 out.mp4`. |
+| File still over an upload limit | The delivered file is already 720p; raise `--crf` (25 or 26) and/or drop audio to 64 kbps, or re-encode: `ffmpeg -i in.mp4 -vf scale=1280:-2 -crf 26 out.mp4`. |
+| Need a 1080p copy after all | Re-render with `--master` (writes `<name>-1080.mp4`), or keep `--master` on in the workflow for that project. |
 | `verify` says duration differs | The voiceover and `work/timing.json` disagree. Re-run `prep`. |
 
 ## Cloud render (GitHub Actions)
