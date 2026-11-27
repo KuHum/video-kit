@@ -13,7 +13,7 @@ SCENES.push(
 
   { from:'s148', to:'s148', template:'focus', headline:'Should not ignore',
     lead:{ pose:[ ['s148:ignore@-0.2','point'] ] },
-    p:{ icon:'book', at:'s148:fact@-0.2', label:'the biblical expectation', labelAt:'s148:biblical@-0.2' } },
+    p:{ icon:'scrollopen', at:'s148:fact@-0.2', label:'the biblical expectation', labelAt:'s148:biblical@-0.2' } },
 
   { from:'s149', to:'s149', template:'chain', headline:'Paul draws a picture',
     p:{ nodes:[ { label:'Titus and Timothy', icon:'scroll', at:'s149:titus@-0.2' },
@@ -34,7 +34,7 @@ SCENES.push(
 
   { from:'s153', to:'s153', template:'list', headline:'Consistently expects',
     lead:{ pose:[ ['s153:husband@-0.3','point'] ] },
-    p:{ items:[ { text:'a husband', at:'s153:husband@-0.15', icon:'rings' },
+    p:{ items:[ { text:'a husband', at:'s153:husband@-0.15' },
                 { text:'a father', at:'s153:father@-0.1' },
                 { text:'good manager of his household', at:'s153:manager@-0.2' } ] } },
 

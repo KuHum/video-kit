@@ -126,15 +126,22 @@ def build_html(P, embed_audio, dest):
     font = base64.b64encode(open(os.path.join(ROOT, 'fonts', 'caveat-700.woff2'), 'rb').read()).decode()
     vo = ''
     if embed_audio and os.path.exists(os.path.join(P.work, 'vo.mp3')): vo = base64.b64encode(open(os.path.join(P.work, 'vo.mp3'), 'rb').read()).decode()
+    logo = ''
+    lg = P.cfg.get('logo')
+    if lg:
+        lgp = os.path.join(P.dir, lg)
+        if os.path.exists(lgp):
+            mime = 'image/svg+xml' if lgp.lower().endswith('.svg') else ('image/png' if lgp.lower().endswith('.png') else 'image/jpeg')
+            logo = 'data:%s;base64,%s' % (mime, base64.b64encode(open(lgp, 'rb').read()).decode())
     th = P.cfg.get('thumbnail', {}) or {}
     scene_files = '\n'.join('/* ' + os.path.basename(f) + ' */\n' + rd(f) for f in sorted(glob.glob(os.path.join(P.scenes, '*.js'))))
     html = tpl
-    rep = {'/*FONT*/': font, '/*TIMING*/': json.dumps(T, ensure_ascii=False), '/*VO*/': vo, '/*TITLE*/': P.title.replace('<', ''), '/*LEAD*/': P.cfg.get('lead', 'pastor'),
+    rep = {'/*FONT*/': font, '/*TIMING*/': json.dumps(T, ensure_ascii=False), '/*VO*/': vo, '/*LOGO*/': logo, '/*TITLE*/': P.title.replace('<', ''), '/*LEAD*/': P.cfg.get('lead', 'pastor'),
            '/*THUMB_T*/': str(th.get('time') if th.get('time') is not None else round(T['duration'] * .7, 1)), '/*THUMB_TITLE*/': (th.get('title') or '').replace('"', ''),
            '/*CORE*/': rd(os.path.join(ENGINE, 'core.js')), '/*ICONS*/': rd(os.path.join(ENGINE, 'icons.js')), '/*TEMPLATES*/': rd(os.path.join(ENGINE, 'templates.js')),
            '/*SCENE_FILES*/': scene_files, '/*SCENES_RT*/': rd(os.path.join(ENGINE, 'scenes.js')), '/*AUDIO*/': rd(os.path.join(ENGINE, 'audio.js')), '/*UI*/': rd(os.path.join(ENGINE, 'ui.js'))}
     # replace the big/risky ones last so their content is never re-scanned
-    for k in ['/*LEAD*/', '/*TITLE*/', '/*THUMB_T*/', '/*THUMB_TITLE*/', '/*TIMING*/', '/*VO*/', '/*FONT*/', '/*CORE*/', '/*ICONS*/', '/*TEMPLATES*/', '/*SCENE_FILES*/', '/*SCENES_RT*/', '/*AUDIO*/', '/*UI*/']:
+    for k in ['/*LEAD*/', '/*TITLE*/', '/*THUMB_T*/', '/*THUMB_TITLE*/', '/*TIMING*/', '/*VO*/', '/*LOGO*/', '/*FONT*/', '/*CORE*/', '/*ICONS*/', '/*TEMPLATES*/', '/*SCENE_FILES*/', '/*SCENES_RT*/', '/*AUDIO*/', '/*UI*/']:
         html = html.replace(k, rep[k], 1) if k in ('/*CORE*/', '/*ICONS*/', '/*TEMPLATES*/', '/*SCENE_FILES*/', '/*SCENES_RT*/', '/*AUDIO*/', '/*UI*/', '/*TIMING*/', '/*VO*/', '/*FONT*/') else html.replace(k, rep[k])
     open(dest, 'w', encoding='utf-8').write(html)
     return dest

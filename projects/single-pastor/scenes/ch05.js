@@ -31,14 +31,14 @@ SCENES.push(
    lead:{ pose:[['s60:phrase','think'],['s60:married','point']] },
    p:{ items:[ { text:'sexual purity', icon:'heart', hl:true, at:'s60:emphasizes@-0.3' },
                { text:'Paul’s expectation', icon:'scroll', at:'s60:expectation@-0.3' },
-               { text:'married', icon:'rings', at:'s60:married@-0.3' },
+               { text:'married', icon:'weddingrings', at:'s60:married@-0.3' },
                { text:'managing a household', icon:'house', at:'s60:household@-0.3' } ] } },
 
  // s61-s63 - an unbendable rule? No. But the biblical preference
  { from:'s61', to:'s63', template:'compare', headline:'An unbendable rule?',
    lead:{ pose:[['s61:allows','think'],['s63:certainly','point']] },
    p:{ left:{ title:'an unbendable rule', at:'s61:unbendable@-0.3', stamp:'No.', stampAt:'s62:no' },
-       right:{ title:'the biblical preference', at:'s63:certainly@-0.3', icon:'shield' } } },
+       right:{ title:'the biblical preference', at:'s63:certainly@-0.3', icon:'route' } } },
 
  // s64 - harder for a man who never ran one
  { from:'s64', to:'s64', template:'list', headline:'A man who has never run one',

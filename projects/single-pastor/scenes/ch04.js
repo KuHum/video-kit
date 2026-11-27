@@ -4,7 +4,7 @@
 SCENES.push(
  // s41 - the two letters name the qualification
  { from:'s41', to:'s41', template:'scripture', headline:'The pastor described',
-   p:{ ref:'1 Timothy 3; Titus 1', at:'s41',
+   p:{ icon:'scrollopen', iconSize:145, ref:'1 Timothy 3; Titus 1', at:'s41',
        key:[ { text:'the husband of one wife', at:'s41:husband@-0.3' } ] } },
 
  // s42-s43 - pause; be specific about Paul
@@ -19,7 +19,7 @@ SCENES.push(
    lead:{ pose:[['s44:commentators','think'],['s45:sexual','point']] },
    p:{ items:[ { text:'a one-woman man', icon:'scroll', at:'s44:one-woman@-0.3' },
                { text:'sexual purity', icon:'heart', hl:true, at:'s45:sexual@-0.3' },
-               { text:'marital faithfulness', icon:'rings', at:'s45:marital@-0.3' },
+               { text:'marital faithfulness', icon:'weddingrings', at:'s45:marital@-0.3' },
                { text:'married or not', mark:'cross', at:'s45:married@-0.3' } ] } },
 
  // s46 - character weighs more than a certificate
@@ -30,13 +30,13 @@ SCENES.push(
 
  // s47-s48 - but Paul does not stop at one phrase
  { from:'s47', to:'s48', template:'chain', headline:"Don't stop there",
-   p:{ nodes:[ { label:'the phrase', icon:'book', at:'s47:there@-0.3' },
+   p:{ nodes:[ { label:'the phrase', icon:'scrollopen', at:'s47:there@-0.3' },
                { label:'what Paul adds', icon:'scroll', at:'s48:paul@-0.3' } ] } },
 
  // s49-s50 - the verse he adds: manage your own household
  { from:'s49', to:'s50', template:'scripture', headline:'He must manage his own household',
    lead:{ pose:[['s50:how','think'],['s50:care','point']] },
-   p:{ ref:'1 Timothy 3:4-5', at:'s49:adds@-0.4',
+   p:{ icon:'scrollopen', iconSize:145, ref:'1 Timothy 3:4-5', at:'s49:adds@-0.4',
        key:[ { text:'manage his own household', at:'s50:household@-0.3' },
              { text:'keeping his children submissive', at:'s50:children@-0.3' },
              { text:'care for God’s church', at:'s50:care@-0.3' } ] } },

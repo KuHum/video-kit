@@ -62,10 +62,10 @@ TEMPLATES.chain={req:['nodes'],lead:null,draw(sc,p){
 /* 6 scripture: open Bible with reference and key words */
 TEMPLATES.scripture={req:['ref'],lead:'L',leadPose:(sc,p)=>[[A(p.at,sc.start+.3),'point']],draw(sc,p){
  chrome(sc);const t0=A(p.at,sc.start+.3),cx=1280;
- drawIcon('book',cx,560,190,eo(K(t0,.9)));
+ drawIcon(p.icon||'book',cx,560,p.iconSize||190,eo(K(t0,.9)));
  T(p.ref,cx,340,fitSize(p.ref,84,720),INK,t0+.3,.7,{align:'c'});
  ink(G('sul'+p.ref,()=>mkGroup([mkStroke([[cx-tw(p.ref,fitSize(p.ref,84,720))/2,362],[cx,368],[cx+tw(p.ref,fitSize(p.ref,84,720))/2,360]],7,INK,5)])),eo(K(t0+.9,.5)));
- (p.key||[]).forEach((q,i)=>{const y=800+i*86,sz=fitSize(q.text,60,860),w=tw(q.text,sz),ta=A(q.at,t0+1.2+i);
+ (p.key||[]).forEach((q,i)=>{const nK=(p.key||[]).length,y=nK>2?744+i*66:(nK>1?782+i*80:800),sz=fitSize(q.text,nK>2?54:60,860),w=tw(q.text,sz),ta=A(q.at,t0+1.2+i);
   HL(cx-w/2-14,y-sz*.78,w+28,sz*.98,ta,.4,i+3);T(q.text,cx,y,sz,INK,ta,.5,{align:'c'})})}};
 /* 7 quote: someone else says something (generic stand-in + name label, never a likeness) */
 TEMPLATES.quote={req:['name','text'],lead:null,draw(sc,p){

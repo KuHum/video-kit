@@ -10,7 +10,7 @@ SCENES.push(
 
   // s93  Popish monastical vows of perpetual single life ... are superstitious and sinful snares, in which no Christi...
   { from:'s93', to:'s93', template:'chain', headline:'Superstitious and sinful snares',
-    p:{ nodes:[ { label:'perpetual single life', icon:'rings', at:'s93:perpetual' },
+    p:{ nodes:[ { label:'perpetual single life', icon:'weddingrings', at:'s93:perpetual' },
                 { label:'superstitious', at:'s93:superstitious', hl:true },
                 { label:'sinful snares', icon:'hook', at:'s93:snares@-0.15' },
                 { label:'entangle himself', at:'s93:entangle' } ] } },

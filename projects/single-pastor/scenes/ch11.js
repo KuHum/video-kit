@@ -41,10 +41,10 @@ SCENES.push(
 
   // s133  Beyond proving sexual purity, an unmarried candidate should also demonstrate in observable
   //       ways that he is able to manage God’s household.
-  { from:'s133', to:'s133', template:'chain', headline:'Beyond sexual purity',
-    p:{ nodes:[ { label:'sexual purity', at:'s133:purity@-0.3' },
-                { label:'observable ways', icon:'target', at:'s133:observable@-0.3', hl:true },
-                { label:'household', icon:'house', at:'s133:household@-0.3' } ] } },
+  { from:'s133', to:'s133', template:'list', headline:'Beyond sexual purity',
+    p:{ items:[ { text:'sexual purity', at:'s133:purity@-0.3', mark:'tick' },
+                { text:'observable ways', at:'s133:observable@-0.3', mark:'dot', hl:true },
+                { text:"God's household", at:'s133:household@-0.3', mark:'dot' } ] } },
 
   // s134  It might be years of faithfully discipling others, or leading ministry teams, or a good track
   //       record of sacrificing himself for the sake of others.

@@ -29,8 +29,8 @@ SCENES.push(
     extras:[ { text:'why?', x:1330, y:285, size:62, hl:true, at:'s140:why@-0.1' } ] },
 
   { from:'s141', to:'s141', template:'chain', headline:'Ordinarily expects',
-    p:{ nodes:[ { label:'the Bible', icon:'book', at:'s141:bible@-0.2' },
-                { label:'husband and father', icon:'rings', at:'s141:husband@-0.2' } ] } },
+    p:{ nodes:[ { label:'the Bible', icon:'scrollopen', at:'s141:bible@-0.2' },
+                { label:'husband and father', icon:'weddingrings', at:'s141:husband@-0.2' } ] } },
 
   { from:'s142', to:'s142', template:'focus', headline:'When the family is missing',
     lead:{ pose:[ ['s142:look@-0.1','point'] ] },

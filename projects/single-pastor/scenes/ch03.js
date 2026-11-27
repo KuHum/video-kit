@@ -15,7 +15,7 @@ SCENES.push(
   // s30  First, Scripture alone is the supreme authority for all doctrine and practice.
   { from:'s30', to:'s30', template:'focus', headline:'Scripture alone',
     lead:{ pose:[['s30:alone','point'],['s30:doctrine','front']] },
-    p:{ icon:'book', at:'s30:scripture@-0.2', label:'supreme authority', labelAt:'s30:supreme@-0.2' },
+    p:{ icon:'scrollopen', at:'s30:scripture@-0.2', label:'supreme authority', labelAt:'s30:supreme@-0.2' },
     extras:[ { text:'doctrine and practice', x:840, y:770, size:50, at:'s30:doctrine@-0.2' } ] },
 
   // s31  I don’t care what your so-called man of God says.
@@ -27,12 +27,12 @@ SCENES.push(
   // s32  Yes, even if that man is the Grand Wizard of the Vatican himself.
   { from:'s32', to:'s32', template:'focus', headline:'Even that man',
     lead:{ pose:[['s32','shrug'],['s32:himself','anx']] },
-    p:{ icon:'crown', at:'s32:man@-0.15', label:'the Grand Wizard of the Vatican', labelAt:'s32:grand@-0.2' } },
+    p:{ icon:'popehat', at:'s32:man@-0.15', label:'the Grand Wizard of the Vatican', labelAt:'s32:grand@-0.2' } },
 
   // s33  To the law and to the testimony ... (Isaiah 8:20).
   { from:'s33', to:'s33', template:'scripture', headline:'To the law',
     lead:{ pose:[['s33:no#1','shrug']] },
-    p:{ ref:'Isaiah 8:20', at:'s33:law@-0.3',
+    p:{ icon:'scrollopen', iconSize:145, ref:'Isaiah 8:20', at:'s33:law@-0.3',
         key:[ { text:'to the law and to the testimony', at:'s33:law@-0.3' },
               { text:'no light in them', at:'s33:no#1@-0.2' } ] },
     extras:[ { text:'this word', x:1600, y:700, size:56, at:'s33:speak@-0.25' } ] },
@@ -40,7 +40,7 @@ SCENES.push(
   // s34  Second, only men (qualified men) can serve as pastors.
   { from:'s34', to:'s34', template:'compare', headline:'Second: only men',
     lead:{ pose:[['s34:qualified','point']] },
-    p:{ left:{ title:'only men', at:'s34:only@-0.2', icon:'shield' },
+    p:{ left:{ title:'only men', at:'s34:only@-0.2', icon:'male' },
         right:{ title:'qualified men', at:'s34:qualified@-0.2', icon:'tick' } } },
 
   // s35  So Namutebi and Jessica Kayanja should kindly sign out and go home (1 Timothy 2:11-15; see also here).
@@ -61,13 +61,12 @@ SCENES.push(
   // s38  Now that we’ve filled up the potholes, let us talk.
   { from:'s37', to:'s38', template:'focus', headline:'Not church bosses',
     lead:{ pose:[['s37','shrug'],['s37:hierarchy','point'],['s37:bosses','stop'],['s38:talk@-0.2','point']] },
-    p:{ icon:'church', at:'s37:not@-0.2', label:'hierarchy of church bosses', labelAt:'s37:hierarchy@-0.2',
+    p:{ icon:'ladder', at:'s37:not@-0.2', label:'hierarchy of church bosses', labelAt:'s37:hierarchy@-0.2',
         cross:true, crossAt:'s37:bosses@-0.3' },
     extras:[ { text:'Acts 20:17, 28', x:930, y:620, size:44, col:'gray', at:'s37:acts@-0.2' },
              { text:'1 Pet. 5:1-2', x:930, y:710, size:44, col:'gray', at:'s37:pet@-0.2' },
-             { text:'the same office', x:1370, y:330, size:52, hl:true, at:'s37:28@-0.2' },
-             { text:'potholes filled', x:1450, y:240, size:58, hl:true, at:'s38:filled@-0.2' },
-             { text:'let us talk', x:1450, y:310, size:72, at:'s38:talk@-0.2' } ] },
+             { text:'one office', x:1640, y:470, size:48, col:'gray', at:'s37:28@-0.2' },
+             { text:'potholes filled', x:1430, y:300, size:58, hl:true, at:'s38:filled@-0.2' } ] },
 
   // s39  Do unmarried men qualify to serve as pastors?
   { from:'s39', to:'s39', template:'talk', headline:'Unmarried men',

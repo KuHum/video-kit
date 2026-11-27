@@ -26,7 +26,7 @@ SCENES.push(
   // s22  But that is a mistake.
   { from:'s20', to:'s22', template:'scale', headline:'treated like a non-issue',
     lead:{pose:[['s20','shrug'],['s21:comments@-0.2','think'],['s22:that@-0.2','point']]},
-    p:{ left:{ label:'marriage', icon:'rings', at:'s21:marriage@-0.2' },
+    p:{ left:{ label:'marriage', icon:'weddingrings', at:'s21:marriage@-0.2' },
         right:{ label:'a non-issue', icon:'xmark', at:'s21:non-issue@-0.2' },
         tip:'right', tipAt:'s21:obsession@-0.2' },
     extras:[{ text:'a mistake', x:960, y:290, size:76, col:'red', at:'s22:mistake@-0.25' }] },

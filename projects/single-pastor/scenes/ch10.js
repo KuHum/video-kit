@@ -10,7 +10,7 @@ SCENES.push(
   { from:'s113', to:'s115', template:'compare', headline:'No. Not at all.',
     lead:{ slot:'C', pose:[['s113','shrug'],['s115:real','point']] },
     p:{ left:{ title:'slapping the singles', sub:'too much', at:'s113', stamp:'No.', stampAt:'s113', col:'red' },
-        right:{ title:'real and biblical', at:'s115:real', icon:'book' } } },
+        right:{ title:'real and biblical', at:'s115:real', icon:'scrollopen' } } },
 
   // s116 - Single men in the pastorate: higher risk of reproach to Christ.
   { from:'s116', to:'s116', template:'chain', headline:'A higher risk',
@@ -34,7 +34,7 @@ SCENES.push(
   // s119 - Marry, bear children, manage households, no occasion for slander.
   { from:'s119', to:'s119', template:'scripture',
     lead:{ pose:[['s119:give','front']] },
-    p:{ ref:'1 Timothy 5:13-14', at:'s119',
+    p:{ icon:'scrollopen', iconSize:145, ref:'1 Timothy 5:13-14', at:'s119',
         key:[ { text:'Marry, bear children', at:'s119:bear' },
               { text:'manage [your] households', at:'s119:manage' },
               { text:'no occasion for slander', at:'s119:no' } ] },
@@ -49,7 +49,7 @@ SCENES.push(
   // s122 - Marriage offered distinct advantages to overcome temptation.
   { from:'s122', to:'s122', template:'focus', headline:'Distinct advantages',
     lead:{ slot:'L', pose:[['s122:understood','think'],['s122:overcome','point']] },
-    p:{ icon:'rings', at:'s122:marriage', label:'marriage', labelAt:'s122:marriage', sparks:true } },
+    p:{ icon:'weddingrings', at:'s122:marriage', label:'marriage', labelAt:'s122:marriage' } },
 
   // s123 - He valued contented singlehood, yet extends the instruction.
   { from:'s123', to:'s123', template:'compare', headline:'He extends it anyway',
@@ -59,7 +59,7 @@ SCENES.push(
 
   // s124 - Each man his own wife, each woman her own husband.
   { from:'s124', to:'s124', template:'scripture',
-    p:{ ref:'1 Corinthians 7:2', at:'s124',
+    p:{ icon:'scrollopen', iconSize:145, ref:'1 Corinthians 7:2', at:'s124',
         key:[ { text:'each man should have his own wife', at:'s124:each' },
               { text:'each woman her own husband', at:'s124:woman' } ] } }
 );

@@ -5,7 +5,7 @@ SCENES.push(
   // s65  For churches, this means looking for a faithful husband and a godly father.
   { from:'s65', to:'s65', template:'compare', headline:'For churches',
     lead:{pose:[['s65:churches@-0.2','stop'],['s65:husband@-0.2','front']]},
-    p:{ left:{ title:'faithful husband', at:'s65:looking@-0.2', icon:'rings' },
+    p:{ left:{ title:'faithful husband', at:'s65:looking@-0.2', icon:'weddingrings' },
         right:{ title:'godly father', at:'s65:godly@-0.2', icon:'heart' } } },
 
   // s66  The single man should only appear as an outlier.
@@ -46,14 +46,14 @@ SCENES.push(
   { from:'s73', to:'s73', template:'compare', headline:'level up to his faithfulness',
     lead:{pose:[['s73:no#1@-0.2','anx'],['s73:level@-0.2','slump']]},
     p:{ left:{ title:'no pastor', icon:'church', at:'s73:no#1@-0.2' },
-        right:{ title:'Paul', icon:'scroll', at:'s73:was@-0.2' } } },
+        right:{ title:'Paul', icon:'quill', at:'s73:was@-0.2' } } },
 
   // s74  Does this nullify the expectation or preference for marriage?
   // s75  Not in any way.
   { from:'s74', to:'s75', template:'compare', headline:'Does this nullify?',
     lead:{pose:[['s74','shrug'],['s75:any@-0.2','stop']]},
     p:{ left:{ title:'the expectation', at:'s74:nullify@-0.2', stamp:'No.', stampAt:'s75:any@-0.2' },
-        right:{ title:'the preference for marriage', at:'s74:preference@-0.2', icon:'rings' } } },
+        right:{ title:'the preference for marriage', at:'s74:preference@-0.2', icon:'weddingrings' } } },
 
   // s76  Paul’s singleness was a unique gift from God enabling him to wholeheartedly devote himself to the ministry ...
   { from:'s76', to:'s76', template:'focus', headline:"Paul's singleness",
@@ -72,7 +72,7 @@ SCENES.push(
   // s78  But we must not ignore the fact that Paul himself wrote the qualifications that presume that the pastor ...
   { from:'s78', to:'s78', template:'scripture', headline:'Paul himself wrote',
     lead:{ who:'scribe', pose:[['s78:presume@-0.2','front']] },
-    p:{ ref:'1 Timothy 3', at:'s78:paul@-0.2',
+    p:{ icon:'scrollopen', iconSize:145, ref:'1 Timothy 3', at:'s78:paul@-0.2',
         key:[ { text:'the husband of one wife', at:'s78:qualifications@-0.2' },
               { text:'manage his own household', at:'s78:running@-0.2' } ] } }
 );

@@ -13,7 +13,7 @@ SCENES.push(
   // s80 - God granted him extraordinary self-control.
   { from:'s80', to:'s80', template:'focus', headline:'An extraordinary measure',
     lead:{ who:'scribe', pose:[['s80:god','front'],['s80:remain','point']] },
-    p:{ icon:'shield', at:'s80:extraordinary', label:'self-control', labelAt:'s80:self-control', sparks:true } },
+    p:{ icon:'handstop', at:'s80:extraordinary', label:'self-control', labelAt:'s80:self-control' } },
 
   // s81-s82 - Not many of us are like Paul; most of us aren't.
   { from:'s81', to:'s82', template:'talk', headline:'Not many of us',
@@ -31,7 +31,7 @@ SCENES.push(
 
   // s85 - Better to marry than to burn with passion.
   { from:'s85', to:'s85', template:'scripture', headline:'Better to marry',
-    p:{ ref:'1 Corinthians 7:9', at:'s85',
+    p:{ icon:'scrollopen', iconSize:145, ref:'1 Corinthians 7:9', at:'s85',
         key:[ { text:'better to marry', at:'s85:better' },
               { text:'burn with passion', at:'s85:burn' } ] } },
 

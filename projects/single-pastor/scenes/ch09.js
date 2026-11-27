@@ -20,7 +20,7 @@ SCENES.push(
   { from:'s104', to:'s104', template:'chain', headline:'Send in the bomb squad',
     p:{ nodes:[ { label:'deactivate the threat', at:'s104:deactivate@-0.1' },
                 { label:'the bomb squad', icon:'bomb', at:'s104:bomb@-0.2' },
-                { label:'a woman to marry', icon:'rings', at:'s104:woman@-0.2' } ] } },
+                { label:'a woman to marry', icon:'weddingrings', at:'s104:woman@-0.2' } ] } },
 
   // s105  Until then, he is unfit for pastoral ministry.
   { from:'s105', to:'s105', template:'stat', headline:'Until then',
@@ -43,7 +43,7 @@ SCENES.push(
   // s108  Only such a man should be entrusted with the pastorate.
   { from:'s108', to:'s108', template:'focus', headline:'Only such a man',
     lead:{ pose:[['s108:entrusted','point']] },
-    p:{ icon:'key', at:'s108:only@-0.1', label:'the pastorate', labelAt:'s108:pastorate@-0.2' } },
+    p:{ icon:'crook', at:'s108:only@-0.1', label:'the pastorate', labelAt:'s108:pastorate@-0.2' } },
 
   // s109  But even then, the church should exercise careful judgement because most single men ... aren’t really gifted.
   { from:'s109', to:'s109', template:'crowd', headline:'Most single men',

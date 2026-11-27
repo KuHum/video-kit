@@ -6,5 +6,9 @@
   "chapter_seconds": 60,
   "music": true,
   "sfx": true,
-  "thumbnail": { "time": 652.0, "title": "Your single pastor is probably a problem" }
+  "thumbnail": {
+    "time": 652.0,
+    "title": "Your single pastor is probably a problem"
+  },
+  "logo": "assets/logo.svg"
 }

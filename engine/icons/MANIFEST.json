@@ -1,5 +1,45 @@
 [
   {
+    "name": "anchor",
+    "source": "tabler:anchor",
+    "collection": "tabler",
+    "collection_name": "Tabler Icons",
+    "author": "Pawe\u0142 Kuna",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "svg_url": "https://api.iconify.design/tabler/anchor.svg",
+    "sha256": "c3ba68d3ab6638a78807640f698964504827befb4688b8c8ececa71e06df2d82",
+    "fetched_at": "2026-11-27T06:43:26Z",
+    "bbox": {
+      "x": 3.0,
+      "y": 3.0,
+      "w": 18.0,
+      "h": 18.0
+    },
+    "subpaths": 5,
+    "attribution_required": false
+  },
+  {
+    "name": "ant",
+    "source": "iconoven:ant",
+    "collection": "iconoven",
+    "collection_name": "IconOven",
+    "author": "Appic Marketing",
+    "license": "MIT",
+    "license_url": "",
+    "svg_url": "https://api.iconify.design/iconoven/ant.svg",
+    "sha256": "011e39ff7bd5e1cacd34b53f9aeaacb916080dd87f7e5fdadb9bb22cb6fa09cf",
+    "fetched_at": "2026-11-27T06:43:37Z",
+    "bbox": {
+      "x": 5.5,
+      "y": 2.8,
+      "w": 13.0,
+      "h": 18.0
+    },
+    "subpaths": 11,
+    "attribution_required": false
+  },
+  {
     "name": "bug",
     "source": "tabler:bug",
     "collection": "tabler",
@@ -60,6 +100,26 @@
     "attribution_required": false
   },
   {
+    "name": "compass",
+    "source": "tabler:compass",
+    "collection": "tabler",
+    "collection_name": "Tabler Icons",
+    "author": "Pawe\u0142 Kuna",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "svg_url": "https://api.iconify.design/tabler/compass.svg",
+    "sha256": "769ea9f63198e0f6a59f187216943580f393c181d854798a4c7eaead28e505bf",
+    "fetched_at": "2026-11-27T06:43:24Z",
+    "bbox": {
+      "x": 3.0,
+      "y": 3.0,
+      "w": 18.0,
+      "h": 18.0
+    },
+    "subpaths": 6,
+    "attribution_required": false
+  },
+  {
     "name": "contract",
     "source": "tabler:file-text",
     "collection": "tabler",
@@ -78,6 +138,26 @@
     },
     "subpaths": 5,
     "attribution_required": false
+  },
+  {
+    "name": "crook",
+    "source": "game-icons:shepherds-crook",
+    "collection": "game-icons",
+    "collection_name": "Game Icons",
+    "author": "GameIcons",
+    "license": "CC-BY-3.0",
+    "license_url": "https://github.com/game-icons/icons/blob/master/license.txt",
+    "svg_url": "https://api.iconify.design/game-icons/shepherds-crook.svg",
+    "sha256": "6b804a95861ffa226dbe0ce2fe7a0f752fd1b01e5f060abc6a0e91074571ef2a",
+    "fetched_at": "2026-11-27T06:43:07Z",
+    "bbox": {
+      "x": 70.1,
+      "y": 21.2,
+      "w": 371.8,
+      "h": 469.6
+    },
+    "subpaths": 4,
+    "attribution_required": true
   },
   {
     "name": "door",
@@ -200,6 +280,46 @@
     "attribution_required": false
   },
   {
+    "name": "handstop",
+    "source": "tabler:hand-stop",
+    "collection": "tabler",
+    "collection_name": "Tabler Icons",
+    "author": "Pawe\u0142 Kuna",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "svg_url": "https://api.iconify.design/tabler/hand-stop.svg",
+    "sha256": "0b17ea53d117f2cd04fd44611b3e50d96213bfa478a0397142bf70c4e5e38a90",
+    "fetched_at": "2026-11-27T06:51:43Z",
+    "bbox": {
+      "x": 3.5,
+      "y": 2.0,
+      "w": 16.5,
+      "h": 20.0
+    },
+    "subpaths": 4,
+    "attribution_required": false
+  },
+  {
+    "name": "heartshake",
+    "source": "tabler:heart-handshake",
+    "collection": "tabler",
+    "collection_name": "Tabler Icons",
+    "author": "Pawe\u0142 Kuna",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "svg_url": "https://api.iconify.design/tabler/heart-handshake.svg",
+    "sha256": "7c52ee561a1e511406255becdff158fcfd4643370c6eed62df5c32324fc13cf0",
+    "fetched_at": "2026-11-27T06:43:45Z",
+    "bbox": {
+      "x": 3.0,
+      "y": 4.0,
+      "w": 18.0,
+      "h": 16.0
+    },
+    "subpaths": 4,
+    "attribution_required": false
+  },
+  {
     "name": "hook",
     "source": "tabler:fish-hook",
     "collection": "tabler",
@@ -217,6 +337,26 @@
       "h": 17.0
     },
     "subpaths": 3,
+    "attribution_required": false
+  },
+  {
+    "name": "horse",
+    "source": "tabler:horse",
+    "collection": "tabler",
+    "collection_name": "Tabler Icons",
+    "author": "Pawe\u0142 Kuna",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "svg_url": "https://api.iconify.design/tabler/horse.svg",
+    "sha256": "9d56a7b7aba5d604d44ff2211e40dc8ad51041bc9806e05a7f994ff09b4a603f",
+    "fetched_at": "2026-11-27T06:43:28Z",
+    "bbox": {
+      "x": 2.0,
+      "y": 4.0,
+      "w": 20.0,
+      "h": 16.0
+    },
+    "subpaths": 2,
     "attribution_required": false
   },
   {
@@ -240,6 +380,86 @@
     "attribution_required": false
   },
   {
+    "name": "ladder",
+    "source": "tabler:ladder",
+    "collection": "tabler",
+    "collection_name": "Tabler Icons",
+    "author": "Pawe\u0142 Kuna",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "svg_url": "https://api.iconify.design/tabler/ladder.svg",
+    "sha256": "f512f40ac91beef8c4ddf437a6c4b451161babe45e33e685e132cc4bbd29d591",
+    "fetched_at": "2026-11-27T06:42:51Z",
+    "bbox": {
+      "x": 8.0,
+      "y": 3.0,
+      "w": 8.0,
+      "h": 18.0
+    },
+    "subpaths": 6,
+    "attribution_required": false
+  },
+  {
+    "name": "lock",
+    "source": "tabler:lock",
+    "collection": "tabler",
+    "collection_name": "Tabler Icons",
+    "author": "Pawe\u0142 Kuna",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "svg_url": "https://api.iconify.design/tabler/lock.svg",
+    "sha256": "69eb890543ec67fe946d7ed24af29612ba64832ca20632f645b8bdca81aba861",
+    "fetched_at": "2026-11-27T06:51:45Z",
+    "bbox": {
+      "x": 5.0,
+      "y": 3.0,
+      "w": 14.0,
+      "h": 18.0
+    },
+    "subpaths": 3,
+    "attribution_required": false
+  },
+  {
+    "name": "male",
+    "source": "material-symbols:male",
+    "collection": "material-symbols",
+    "collection_name": "Material Symbols",
+    "author": "Google",
+    "license": "Apache-2.0",
+    "license_url": "https://github.com/google/material-design-icons/blob/master/LICENSE",
+    "svg_url": "https://api.iconify.design/material-symbols/male.svg",
+    "sha256": "3b60ab73cdfd328d5b7d2197e1ba226cb3ad1013e522de915b335dfe776ee17a",
+    "fetched_at": "2026-11-27T06:43:20Z",
+    "bbox": {
+      "x": 4.0,
+      "y": 4.0,
+      "w": 16.0,
+      "h": 16.0
+    },
+    "subpaths": 2,
+    "attribution_required": false
+  },
+  {
+    "name": "man",
+    "source": "tabler:man",
+    "collection": "tabler",
+    "collection_name": "Tabler Icons",
+    "author": "Pawe\u0142 Kuna",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "svg_url": "https://api.iconify.design/tabler/man.svg",
+    "sha256": "c03de63a2970cb15242d2ed659c9b197bfe74b6851b8f0e86321bcc72900ca98",
+    "fetched_at": "2026-11-27T06:43:18Z",
+    "bbox": {
+      "x": 5.0,
+      "y": 2.0,
+      "w": 14.0,
+      "h": 19.0
+    },
+    "subpaths": 6,
+    "attribution_required": false
+  },
+  {
     "name": "microphone",
     "source": "tabler:microphone",
     "collection": "tabler",
@@ -257,6 +477,26 @@
       "h": 19.0
     },
     "subpaths": 4,
+    "attribution_required": false
+  },
+  {
+    "name": "mitre",
+    "source": "material-symbols:mitre",
+    "collection": "material-symbols",
+    "collection_name": "Material Symbols",
+    "author": "Google",
+    "license": "Apache-2.0",
+    "license_url": "https://github.com/google/material-design-icons/blob/master/LICENSE",
+    "svg_url": "https://api.iconify.design/material-symbols/mitre.svg",
+    "sha256": "8881a32b18db687c4a70395ec75691ddf3aa3ef1414256074befdfd647aec9fa",
+    "fetched_at": "2026-11-27T06:43:00Z",
+    "bbox": {
+      "x": 4.0,
+      "y": 1.0,
+      "w": 16.0,
+      "h": 22.0
+    },
+    "subpaths": 2,
     "attribution_required": false
   },
   {
@@ -280,6 +520,26 @@
     "attribution_required": false
   },
   {
+    "name": "parchment",
+    "source": "uix:parchment",
+    "collection": "uix",
+    "collection_name": "UIX Icons Regular",
+    "author": "MD Rakib Shekh",
+    "license": "MIT",
+    "license_url": "https://github.com/mdrakibshekh/uix-icons/blob/main/LICENSE",
+    "svg_url": "https://api.iconify.design/uix/parchment.svg",
+    "sha256": "d09f54feddd011c2796f029f724abb392bf65f450b43dab7fbe4102e8cf8d165",
+    "fetched_at": "2026-11-27T06:43:33Z",
+    "bbox": {
+      "x": 5.0,
+      "y": 3.3,
+      "w": 14.0,
+      "h": 17.5
+    },
+    "subpaths": 3,
+    "attribution_required": false
+  },
+  {
     "name": "people",
     "source": "tabler:users",
     "collection": "tabler",
@@ -297,6 +557,146 @@
       "h": 18.0
     },
     "subpaths": 4,
+    "attribution_required": false
+  },
+  {
+    "name": "popehat",
+    "source": "game-icons:pope-crown",
+    "collection": "game-icons",
+    "collection_name": "Game Icons",
+    "author": "GameIcons",
+    "license": "CC-BY-3.0",
+    "license_url": "https://github.com/game-icons/icons/blob/master/license.txt",
+    "svg_url": "https://api.iconify.design/game-icons/pope-crown.svg",
+    "sha256": "8b7f6986cd56c1637ab391d5d4e139b99ba1450e2fb0fa79fc7ed56f4626b715",
+    "fetched_at": "2026-11-27T06:51:59Z",
+    "bbox": {
+      "x": 97.2,
+      "y": 29.3,
+      "w": 317.5,
+      "h": 453.3
+    },
+    "subpaths": 5,
+    "attribution_required": true
+  },
+  {
+    "name": "quill",
+    "source": "tabler:feather",
+    "collection": "tabler",
+    "collection_name": "Tabler Icons",
+    "author": "Pawe\u0142 Kuna",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "svg_url": "https://api.iconify.design/tabler/feather.svg",
+    "sha256": "c652a3314033fc94ddea8f19a2e247cae0b4a7c378cd5470f21adf5da59f850e",
+    "fetched_at": "2026-11-27T06:43:14Z",
+    "bbox": {
+      "x": 4.0,
+      "y": 4.0,
+      "w": 16.0,
+      "h": 16.0
+    },
+    "subpaths": 7,
+    "attribution_required": false
+  },
+  {
+    "name": "rings2",
+    "source": "iconoir:rings",
+    "collection": "iconoir",
+    "collection_name": "Iconoir",
+    "author": "Luca Burgio",
+    "license": "MIT",
+    "license_url": "https://github.com/iconoir-icons/iconoir/blob/main/LICENSE",
+    "svg_url": "https://api.iconify.design/iconoir/rings.svg",
+    "sha256": "09727e0b5cc059f13e868f971c5808f2789866301df06d6ab52942955f29d341",
+    "fetched_at": "2026-11-27T06:43:50Z",
+    "bbox": {
+      "x": 2.0,
+      "y": 3.0,
+      "w": 20.0,
+      "h": 17.0
+    },
+    "subpaths": 4,
+    "attribution_required": false
+  },
+  {
+    "name": "route",
+    "source": "tabler:route",
+    "collection": "tabler",
+    "collection_name": "Tabler Icons",
+    "author": "Pawe\u0142 Kuna",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "svg_url": "https://api.iconify.design/tabler/route.svg",
+    "sha256": "5bbf570aee21cd11ed36061083b36cb66fbc697133d1fe2c8ca39d19fafa71d7",
+    "fetched_at": "2026-11-27T06:51:52Z",
+    "bbox": {
+      "x": 3.0,
+      "y": 3.0,
+      "w": 18.0,
+      "h": 18.0
+    },
+    "subpaths": 3,
+    "attribution_required": false
+  },
+  {
+    "name": "scrollopen",
+    "source": "game-icons:scroll-unfurled",
+    "collection": "game-icons",
+    "collection_name": "Game Icons",
+    "author": "GameIcons",
+    "license": "CC-BY-3.0",
+    "license_url": "https://github.com/game-icons/icons/blob/master/license.txt",
+    "svg_url": "https://api.iconify.design/game-icons/scroll-unfurled.svg",
+    "sha256": "c1376ae791f8d79aa9c1f4153307515b7c1e95ac0ac37d9f8ab257833fecb0c1",
+    "fetched_at": "2026-11-27T06:43:30Z",
+    "bbox": {
+      "x": 31.0,
+      "y": 17.8,
+      "w": 458.5,
+      "h": 474.1
+    },
+    "subpaths": 5,
+    "attribution_required": true
+  },
+  {
+    "name": "scrolltext",
+    "source": "mdi:scroll-text-outline",
+    "collection": "mdi",
+    "collection_name": "Material Design Icons",
+    "author": "Pictogrammers",
+    "license": "Apache-2.0",
+    "license_url": "https://github.com/Templarian/MaterialDesign/blob/master/LICENSE",
+    "svg_url": "https://api.iconify.design/mdi/scroll-text-outline.svg",
+    "sha256": "081940ebefaa1047858e8aee618b19375e75177316743cb97e611fa140095e2e",
+    "fetched_at": "2026-11-27T06:43:35Z",
+    "bbox": {
+      "x": 2.0,
+      "y": 2.0,
+      "w": 20.0,
+      "h": 20.0
+    },
+    "subpaths": 4,
+    "attribution_required": false
+  },
+  {
+    "name": "signpost",
+    "source": "material-symbols:signpost",
+    "collection": "material-symbols",
+    "collection_name": "Material Symbols",
+    "author": "Google",
+    "license": "Apache-2.0",
+    "license_url": "https://github.com/google/material-design-icons/blob/master/LICENSE",
+    "svg_url": "https://api.iconify.design/material-symbols/signpost.svg",
+    "sha256": "e935c9225dad698d478ba9086901b683063023dd82dcfe5c4b1799e89420b28d",
+    "fetched_at": "2026-11-27T06:43:22Z",
+    "bbox": {
+      "x": 3.0,
+      "y": 2.0,
+      "w": 18.0,
+      "h": 20.0
+    },
+    "subpaths": 1,
     "attribution_required": false
   },
   {
@@ -340,6 +740,26 @@
     "attribution_required": false
   },
   {
+    "name": "stairs",
+    "source": "material-symbols:stairs",
+    "collection": "material-symbols",
+    "collection_name": "Material Symbols",
+    "author": "Google",
+    "license": "Apache-2.0",
+    "license_url": "https://github.com/google/material-design-icons/blob/master/LICENSE",
+    "svg_url": "https://api.iconify.design/material-symbols/stairs.svg",
+    "sha256": "130142112f188c467f8db113c9f750c737b4c94f3d433642942e26870695b1bb",
+    "fetched_at": "2026-11-27T06:42:54Z",
+    "bbox": {
+      "x": 3.0,
+      "y": 3.0,
+      "w": 18.0,
+      "h": 18.0
+    },
+    "subpaths": 2,
+    "attribution_required": false
+  },
+  {
     "name": "target",
     "source": "tabler:target",
     "collection": "tabler",
@@ -377,6 +797,26 @@
       "h": 18.0
     },
     "subpaths": 6,
+    "attribution_required": false
+  },
+  {
+    "name": "weddingrings",
+    "source": "uix:wedding-rings",
+    "collection": "uix",
+    "collection_name": "UIX Icons Regular",
+    "author": "MD Rakib Shekh",
+    "license": "MIT",
+    "license_url": "https://github.com/mdrakibshekh/uix-icons/blob/main/LICENSE",
+    "svg_url": "https://api.iconify.design/uix/wedding-rings.svg",
+    "sha256": "0cfb6c765346754829d0d039e3a0c16d4f712f19e6462d25603ab45c281cd114",
+    "fetched_at": "2026-11-27T06:43:38Z",
+    "bbox": {
+      "x": 3.0,
+      "y": 4.5,
+      "w": 18.0,
+      "h": 15.0
+    },
+    "subpaths": 2,
     "attribution_required": false
   }
 ]

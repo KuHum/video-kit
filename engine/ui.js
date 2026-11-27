@@ -39,6 +39,7 @@ async function doExport(){
 function saveBlob(b,name){const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();a.remove()}
 async function boot(){
  await document.fonts.load('700 40px Caveat');await document.fonts.ready;
+ if(window.LOGO_SRC){await new Promise(res=>{const im=new Image();im.onload=()=>{window.LOGOIMG=im;res()};im.onerror=()=>res();im.src=window.LOGO_SRC})}
  cv=$('cv');ctx=cv.getContext('2d');makeGrain();
  if(ERR.length){msg('This project has scene errors. Run the check command. First: '+ERR[0]);window.SCENE_ERRORS=ERR;return}
  renderAt(Math.min(3.3,DUR/2));

@@ -7,15 +7,16 @@ SCENES.push(
   { from:'s1', to:'s2', template:'talk', headline:'Welcome',
     lead:{ pose:[['s1:welcome','say'],['s2:bible@-0.2','point']] },
     p:{ bubble:{ kind:'say', at:'s1:welcome@-0.2', items:[
-         { text:'kutosi.com', at:'s1:kutosicom@-0.3' },
-         { icon:'book', text:'Bible truth', at:'s2:bible@-0.2' } ] } },
-    extras:[ { text:'Uganda', x:1665, y:250, size:62, hl:true, at:'s2:uganda@-0.2' } ] },
+         { icon:'scrollopen', text:'Bible truth', at:'s2:bible@-0.2' } ] } },
+    extras:[ { text:'Uganda', x:1665, y:350, size:62, hl:true, at:'s2:uganda@-0.2' },
+             { img:'logo', x:1400, y:104, w:420, at:'s2:engaging@-0.2' } ] },
 
   // s3  Why your single pastor is probably a problem.
   // s4  Written and read by Humphrey Kutosi.
   { from:'s3', to:'s4', template:'title',
     p:{ text:'Why Your Single Pastor Is Probably a Problem', sub:'Humphrey Kutosi',
-        at:'s3:why', subAt:'s4:written@-0.3' } },
+        at:'s3:why', subAt:'s4:written@-0.3' },
+    extras:[ { img:'logo', x:1400, y:104, w:420, at:'s3:why' } ] },
 
   // s5  It’s a question that never seems to die.
   // s6  About three Sundays back, one of our members at church asked me about it.
@@ -44,7 +45,7 @@ SCENES.push(
 
   // s10  In his view, marriage seems to be overrated and there’s need to “redefine” it.
   { from:'s10', to:'s10', template:'chain', headline:'In his view',
-    p:{ nodes:[ { label:'marriage', icon:'rings', at:'s10:marriage@-0.3' },
+    p:{ nodes:[ { label:'marriage', icon:'weddingrings', at:'s10:marriage@-0.3' },
                 { label:'overrated', at:'s10:overrated@-0.3', hl:true },
                 { label:'need to “redefine”', at:'s10:need@-0.3' } ] } },
 
@@ -56,14 +57,17 @@ SCENES.push(
                  items:[ { text:'redefinitions', at:'s11:redefinitions@-0.3' } ] } },
     extras:[ { text:'goosebumps', x:770, y:330, size:64, hl:true, at:'s11:goosebumps@-0.3' },
              { text:'measles rash', x:790, y:450, size:50, col:'gray', at:'s11:measles@-0.3' },
-             { icon:'rings', x:960, y:760, size:86, at:'s11:marriage@-0.4' },
+             { icon:'weddingrings', x:960, y:760, size:86, at:'s11:marriage@-0.4' },
              { icon:'xmark', x:960, y:760, size:96, at:'s11:marriage@-0.1' } ] },
 
   // s12  Redefinitions often lead a parade of termites behind them.
   // s13  But that’s a topic for another day.
   { from:'s12', to:'s13', template:'list', headline:'A parade of termites',
     lead:{ pose:[['s12:termites@-0.3','anx'],['s13:topic@-0.3','shrug']] },
+    extras:[ { icon:'ant', x:700, y:845, size:46, at:'s12:termites@-0.3' },
+             { icon:'ant', x:820, y:845, size:50, at:'s12:termites@-0.15' },
+             { icon:'ant', x:950, y:845, size:54, at:'s12:termites@+0.1' } ],
     p:{ items:[ { text:'redefinitions', at:'s12', mark:'cross' },
-                { text:'a parade of termites', icon:'bug', at:'s12:termites@-0.3' },
+                { text:'a parade of termites', at:'s12:termites@-0.3' },
                 { text:'a topic for another day', at:'s13:topic@-0.3' } ] } }
 );
