@@ -58,16 +58,16 @@ SCENES.push(
   { from:'s11', to:'s12', template:'talk', headline:'For the congregation?',
     lead:{ pose:[['s11:congregation@+0.3','shrug'],['s12:stop@-0.2','point']] },
     p:{ bubble:{ kind:'say', at:'s12:stop@-0.3',
-                 items:[ { text:'stop being nosy', at:'s12:nosy@-0.3' } ] } } },
+                 items:[ { text:'stop being nosy', at:'s12:being@-0.2' } ] } } },
 
   // s13  Three months is nothing.
   { from:'s13', to:'s13', template:'stat', headline:'Three months',
-    p:{ big:'nothing', at:'s13:nothing@-0.3' } },
+    p:{ big:'nothing', at:'s13:three@-0.1' } },
 
   // s14  If they're making noise about this, they have other issues.
   { from:'s14', to:'s14', template:'chain', headline:'Other issues',
     p:{ nodes:[ { label:'the noise', icon:'microphone', at:'s14:noise@-0.3' },
-                { label:'other issues', icon:'question', at:'s14:issues@-0.3' } ] } },
+                { label:'other issues', icon:'question', at:'s14:other@-0.2' } ] } },
 
   // s15  Couples should guard their privacy and not broadcast their differences to everyone.
   { from:'s15', to:'s15', template:'compare', headline:'Guard their privacy',
@@ -78,8 +78,8 @@ SCENES.push(
   // s16  The bottom line: marry whoever you want, as long as you marry in the Lord.
   { from:'s16', to:'s16', template:'talk', headline:'The bottom line',
     lead:{ pose:[['s16:bottom@+0.3','say'],['s16:lord@-0.3','point']] },
-    p:{ bubble:{ kind:'say', at:'s16:long@-0.3',
-                 items:[ { icon:'weddingrings', text:'in the Lord', at:'s16:lord@-0.3' } ] } } },
+    p:{ bubble:{ kind:'say', at:'s16:as@-0.2',
+                 items:[ { icon:'weddingrings', text:'in the Lord', at:'s16:marry#1@-0.1' } ] } } },
 
   // s17  Age is important but not a deal-breaker.
   { from:'s17', to:'s17', template:'compare', headline:'Age is important',
