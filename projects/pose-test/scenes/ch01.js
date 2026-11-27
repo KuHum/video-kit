@@ -1,0 +1,28 @@
+/* pose-test: one scene per pose. Generated for verification only. */
+SCENES.push({ from:'s1', to:'s6', template:'list', headline:'sit', lead:{pose:'sit'}, p:{ items:[{text:'seated upright', at:'s1'}] } });
+SCENES.push({ from:'s7', to:'s12', template:'list', headline:'sit-desk', lead:{pose:'sit-desk'}, p:{ items:[{text:'at a desk', at:'s7'}] } });
+SCENES.push({ from:'s13', to:'s18', template:'list', headline:'sit-floor', lead:{pose:'sit-floor'}, p:{ items:[{text:'cross-legged', at:'s13'}] } });
+SCENES.push({ from:'s19', to:'s24', template:'list', headline:'squat', lead:{pose:'squat'}, p:{ items:[{text:'crouched', at:'s19'}] } });
+SCENES.push({ from:'s25', to:'s30', template:'list', headline:'cower', lead:{pose:'cower'}, p:{ items:[{text:'afraid', at:'s25'}] } });
+SCENES.push({ from:'s31', to:'s36', template:'list', headline:'kneel', lead:{pose:'kneel'}, p:{ items:[{text:'both knees', at:'s31'}] } });
+SCENES.push({ from:'s37', to:'s42', template:'list', headline:'kneel-pray', lead:{pose:'kneel-pray'}, p:{ items:[{text:'kneeling prayer', at:'s37'}] } });
+SCENES.push({ from:'s43', to:'s48', template:'list', headline:'jump', lead:{pose:'jump'}, p:{ items:[{text:'airborne', at:'s43'}] } });
+SCENES.push({ from:'s49', to:'s54', template:'list', headline:'jump-joy', lead:{pose:'jump-joy'}, p:{ items:[{text:'leap of joy', at:'s49'}] } });
+SCENES.push({ from:'s55', to:'s60', template:'list', headline:'run', lead:{pose:'run'}, p:{ items:[{text:'running', at:'s55'}] } });
+SCENES.push({ from:'s61', to:'s66', template:'list', headline:'pray', lead:{pose:'pray'}, p:{ items:[{text:'hands clasped', at:'s61'}] } });
+SCENES.push({ from:'s67', to:'s72', template:'list', headline:'pray-up', lead:{pose:'pray-up'}, p:{ items:[{text:'hands raised', at:'s67'}] } });
+SCENES.push({ from:'s73', to:'s78', template:'list', headline:'bless', lead:{pose:'bless'}, p:{ items:[{text:'hand raised high', at:'s73'}] } });
+SCENES.push({ from:'s79', to:'s84', template:'list', headline:'weep', lead:{pose:'weep'}, p:{ items:[{text:'hands to face', at:'s79'}] } });
+SCENES.push({ from:'s85', to:'s90', template:'list', headline:'give', lead:{pose:'give'}, p:{ items:[{text:'offering', at:'s85'}] } });
+SCENES.push({ from:'s91', to:'s96', template:'list', headline:'receive', lead:{pose:'receive'}, p:{ items:[{text:'cupped hands', at:'s91'}] } });
+SCENES.push({ from:'s97', to:'s102', template:'list', headline:'arms-crossed', lead:{pose:'arms-crossed'}, p:{ items:[{text:'refusal', at:'s97'}] } });
+SCENES.push({ from:'s103', to:'s108', template:'list', headline:'recoil', lead:{pose:'recoil'}, p:{ items:[{text:'fear', at:'s103'}] } });
+SCENES.push({ from:'s109', to:'s114', template:'list', headline:'read', lead:{pose:'read'}, p:{ items:[{text:'open book', at:'s109'}] } });
+SCENES.push({ from:'s115', to:'s120', template:'list', headline:'preach', lead:{pose:'preach'}, p:{ items:[{text:'arm raised', at:'s115'}] } });
+SCENES.push({ from:'s121', to:'s126', template:'list', headline:'shepherd', lead:{pose:'shepherd'}, p:{ items:[{text:'staff', at:'s121'}] } });
+SCENES.push({ from:'s127', to:'s132', template:'list', headline:'knock', lead:{pose:'knock'}, p:{ items:[{text:'at a door', at:'s127'}] } });
+SCENES.push({ from:'s133', to:'s138', template:'list', headline:'sow', lead:{pose:'sow'}, p:{ items:[{text:'scattering seed', at:'s133'}] } });
+SCENES.push({ from:'s139', to:'s144', template:'list', headline:'reap', lead:{pose:'reap'}, p:{ items:[{text:'with sickle', at:'s139'}] } });
+SCENES.push({ from:'s145', to:'s150', template:'list', headline:'idle', lead:{pose:'idle'}, p:{ items:[{text:'control', at:'s145'}] } });
+SCENES.push({ from:'s151', to:'s156', template:'list', headline:'cele', lead:{pose:'cele'}, p:{ items:[{text:'control', at:'s151'}] } });
+SCENES.push({ from:'s157', to:'s159', template:'list', headline:'think', lead:{pose:'think'}, p:{ items:[{text:'control', at:'s157'}] } });

@@ -44,6 +44,9 @@
 | Out of disk space | Delete `work/seg/` frames and old `out/` files. |
 | Too slow | Use `cloud render` (see below). Locally, `--workers 1` on a 2-core machine is often as fast as 2 and uses less memory. |
 | Audio too quiet or loud | Output is normalised to −14 LUFS; check the voice recording is not clipped or very noisy. |
+| "Mixing audio…" never finishes, or the step times out | Long videos used to schedule every cue in every 120-second chunk. `engine/audio.js` now bounds each chunk, and `python3 tools/kit.py selftest <project>` proves it in seconds. If the mix is still slow, the stems are the cause — raise the workflow timeout rather than the video length. |
+| `RangeError: ... setValueAtTime ... finite non-negative number` while mixing | A cue sat exactly on a chunk boundary and was scheduled at a negative time. The engine clamps now; if it reappears, check `at=t=>t0+Math.max(0,t-from)` in `engine/audio.js`. |
+| A failed cloud render seems to redraw every chapter | Rendered chapters are cached by engine+timing+scene hash. If the run failed before the cache save step (e.g. at `check`), there was nothing to save. Prefer re-running the same workflow instead of editing scenes between attempts. |
 | File over an upload limit | Use the `--small` copy, or re-encode: `ffmpeg -i in.mp4 -vf scale=1280:-2 -crf 28 out.mp4`. |
 | `verify` says duration differs | The voiceover and `work/timing.json` disagree. Re-run `prep`. |
 

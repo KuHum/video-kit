@@ -102,9 +102,22 @@ partial output to download; the full logs stay on the run page.
   account's monthly quota; each run is a few minutes.
 - Artifacts are kept for 14 days. Download what you need; the runner keeps nothing.
 
+## Long videos, retries and timeouts
+
+- Job timeout is 180 minutes and the render step is capped at 120 minutes
+  (`ci/render-kit.yml`). Raise both for films much longer than ~15 minutes.
+- Drawn chapters and `music.wav` are cached between runs, keyed by a hash of
+  `engine/*.js`, `work/timing.json`, `scenes/*.js` and `project.json`. If a run
+  dies during mixing, the next run restores the chapters instead of redrawing
+  them (about 20 minutes saved on a 13-minute film).
+- Before the render, the workflow runs `python3 tools/kit.py selftest <project>`:
+  it renders two-second audio samples at the start and across a 120-second chunk
+  boundary, so a stem-scheduling regression fails in seconds instead of an hour.
+- A failed run still uploads `check.json` and any partial output; the full log is
+  on the run page.
+
 ## Limits
 
-- Runner timeout: 90 minutes. A 15-minute film is well inside that.
 - The workflow only runs on demand (`workflow_dispatch`), never on every push.
 - `concurrency` cancels an older run for the same project when a newer one is queued.
 - The workflow pins current action majors (`checkout@v7`, `setup-python@v7`,

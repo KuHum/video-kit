@@ -18,6 +18,7 @@ python3 tools/kit.py new projects/my-article --title "My Article Title"
 python3 tools/kit.py prep projects/my-article    # timing map + outline.md + empty scene files
 #   >>> give PROMPT_FOR_CHEAPER_AI.md to your AI; it writes projects/my-article/scenes/*.js
 python3 tools/kit.py check projects/my-article   # fast checks (errors and warnings)
+python3 tools/kit.py selftest projects/my-article # 10-second audio regression check (do this before a long render)
 python3 tools/kit.py preview projects/my-article --chapter ch01   # contact sheets of frames
 python3 tools/kit.py cloud render projects/my-article --push      # master render on GitHub Actions
 ```

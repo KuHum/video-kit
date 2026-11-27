@@ -127,7 +127,22 @@ function bubble(cx,cy,rx,ry,tx,ty,t0,kind,content,tOut){
 
 /* ---- FIGURE (skeleton / forward kinematics) ---- */
 const FD={tl:105,hr:34,ua:58,fa:54,th:70,sh:70,nk:7};
+/*
+ POSE fields (all angles in degrees, 0 = straight down, + = toward the facing direction):
+  tors  torso lean (+ forward)      head  head tilt on top of the torso
+  a / b far / near arm   [shoulder angle, elbow bend]     (90 = horizontal forward, 180 = straight up, negative = behind)
+  la / lb far / near leg [hip angle, knee bend]            (knee bend is negative to fold the shin backwards)
+  m     mouth: f flat, o open, s smile, u frown
+  lift  (optional, default 0) body-relative px the whole figure rises above the ground; scaled by s in Fig()
+  prop  (optional, default none) drawn by Fig():
+        furniture (behind the body, anchored to the ground): stool, chair, desk (desk + stool), door
+        held (in front, anchored to a hand): book (open, between both hands), book-shut (near hand),
+        staff (near hand, reaches the ground), sickle (near hand), seeds (flying from the near hand)
+ Hip height is computed: hip = ground - max(drop(la),drop(lb))*s - lift*s, drop = 70cos(hip)+70cos(hip+knee).
+ Keep one pose per line. Do not rename existing poses.
+*/
 const POSE={
+ /* --- original 12 (unchanged) --- */
  idle:{tors:2,head:0,a:[14,14],b:[-12,-8],la:[5,-3],lb:[-6,-2],m:'f'},
  say:{tors:3,head:-4,a:[78,-18],b:[-10,-8],la:[5,-3],lb:[-6,-2],m:'o'},
  think:{tors:2,head:7,a:[36,128],b:[-12,-8],la:[5,-3],lb:[-6,-2],m:'f'},
@@ -139,19 +154,54 @@ const POSE={
  cele:{tors:-2,head:-6,a:[152,8],b:[-152,-8],la:[13,0],lb:[-13,0],m:'s'},
  anx:{tors:6,head:12,a:[30,128],b:[-30,-128],la:[7,-3],lb:[-7,-2],m:'o'},
  front:{tors:0,head:0,a:[24,10],b:[-24,-10],la:[8,0],lb:[-8,0],m:'s'},
- hold:{tors:0,head:0,a:[120,40],b:[-120,-40],la:[6,-3],lb:[-6,-2],m:'s'}
+ hold:{tors:0,head:0,a:[120,40],b:[-120,-40],la:[6,-3],lb:[-6,-2],m:'s'},
+ /* --- seated and low --- */
+ sit:{tors:2,head:0,a:[18,14],b:[22,20],la:[80,-80],lb:[80,-80],m:'f',prop:'stool'},
+ 'sit-desk':{tors:8,head:22,a:[28,62],b:[22,68],la:[80,-80],lb:[80,-80],m:'f',prop:'desk'},
+ 'sit-floor':{tors:2,head:0,a:[20,30],b:[26,24],la:[88,-130],lb:[78,-142],m:'s'},
+ squat:{tors:34,head:-12,a:[18,30],b:[28,18],la:[95,-135],lb:[86,-122],m:'f'},
+ cower:{tors:45,head:-20,a:[150,60],b:[135,70],la:[105,-150],lb:[105,-150],m:'o'},
+ kneel:{tors:0,head:4,a:[26,38],b:[16,34],la:[20,-90],lb:[70,-120],m:'f'},
+ 'kneel-pray':{tors:5,head:26,a:[20,130],b:[24,125],la:[20,-90],lb:[70,-120],m:'f'},
+ /* --- airborne and running --- */
+ jump:{tors:-2,head:-4,a:[-35,-5],b:[-30,-8],la:[-25,-15],lb:[75,-120],lift:70,m:'o'},
+ 'jump-joy':{tors:-2,head:-6,a:[152,8],b:[-152,-8],la:[50,-100],lb:[40,-100],lift:70,m:'s'},
+ run:{tors:18,head:-8,a:[-55,60],b:[70,80],la:[70,-100],lb:[-30,-5],m:'o'},
+ /* --- prayer and worship --- */
+ pray:{tors:6,head:26,a:[20,130],b:[24,125],la:[5,-3],lb:[-6,-2],m:'f'},
+ 'pray-up':{tors:-2,head:-16,a:[110,25],b:[-110,-25],la:[6,-3],lb:[-6,-2],m:'o'},
+ bless:{tors:-2,head:-8,a:[105,15],b:[-8,-6],la:[6,-3],lb:[-6,-2],m:'s'},
+ weep:{tors:14,head:34,a:[100,115],b:[92,122],la:[5,-3],lb:[-6,-2],m:'u'},
+ /* --- gestures and attitudes --- */
+ give:{tors:12,head:8,a:[60,20],b:[52,26],la:[5,-3],lb:[-6,-2],m:'s'},
+ receive:{tors:-6,head:-14,a:[70,55],b:[60,60],la:[5,-3],lb:[-6,-2],m:'s'},
+ 'arms-crossed':{tors:-2,head:-6,a:[100,-140],b:[95,-150],la:[9,-3],lb:[-9,-3],m:'f'},
+ recoil:{tors:-20,head:-6,a:[75,105],b:[68,110],la:[12,-8],lb:[-14,-6],m:'o'},
+ /* --- teaching and scripture actions (with props) --- */
+ read:{tors:6,head:30,a:[22,100],b:[28,105],la:[5,-3],lb:[-6,-2],m:'f',prop:'book'},
+ preach:{tors:-3,head:-4,a:[100,45],b:[22,86],la:[6,-3],lb:[-6,-2],m:'o',prop:'book-shut'},
+ shepherd:{tors:2,head:0,a:[14,14],b:[35,20],la:[5,-3],lb:[-6,-2],m:'f',prop:'staff'},
+ knock:{tors:6,head:2,a:[-10,-8],b:[100,30],la:[5,-3],lb:[-6,-2],m:'f',prop:'door'},
+ sow:{tors:14,head:-4,a:[22,55],b:[78,-12],la:[26,-6],lb:[-22,-4],m:'f',prop:'seeds'},
+ reap:{tors:52,head:-22,a:[28,40],b:[24,48],la:[20,-6],lb:[-16,-4],m:'f',prop:'sickle'}
 };
-function lerpPose(p,q,u){const r={m:u>.5?q.m:p.m};for(const k of ['tors','head'])r[k]=lerp(p[k],q[k],u);for(const k of ['a','b','la','lb'])r[k]=[lerp(p[k][0],q[k][0],u),lerp(p[k][1],q[k][1],u)];return r}
+const POSE_DEF={tors:0,head:0,a:[0,0],b:[0,0],la:[0,0],lb:[0,0],m:'f',lift:0,prop:'none'};
+function lerpPose(p,q,u){
+ const r={m:u>.5?q.m:p.m,prop:(u>.5?q.prop:p.prop)||'none'};
+ for(const k of ['tors','head'])r[k]=lerp(p[k],q[k],u);
+ r.lift=lerp(p.lift||0,q.lift||0,u);
+ for(const k of ['a','b','la','lb'])r[k]=[lerp(p[k][0],q[k][0],u),lerp(p[k][1],q[k][1],u)];
+ return r}
 function seqPose(list,t,tr=.4){let k=0;while(k+1<list.length&&list[k+1][0]<=t)k++;const cur=POSE[list[k][1]];if(k===0)return cur;const prev=POSE[list[k-1][1]];return lerpPose(prev,cur,eio(clamp((t-list[k][0])/tr)))}
 function walkPose(ph,amp=1,base){
  const s=Math.sin(ph),c=Math.cos(ph),s2=Math.sin(ph+Math.PI),c2=Math.cos(ph+Math.PI);
- return{tors:Math.min(base.tors,5)+4*amp,head:Math.min(base.head,6),m:base.m,
+ return{tors:Math.min(base.tors,5)+4*amp,head:Math.min(base.head,6),m:base.m,lift:0,prop:'none',
   a:[-34*s*amp,18+10*amp],b:[34*s*amp,18+10*amp].map((v,i)=>i?v:v),
   la:[30*s*amp,-36*Math.max(0,c)*amp],lb:[30*s2*amp,-36*Math.max(0,c2)*amp]}}
 function Fig(P,x,gy,s,face,o={}){
  const f=face,up=a=>[Math.sin(a*D2R)*f,-Math.cos(a*D2R)],dn=a=>[Math.sin(a*D2R)*f,Math.cos(a*D2R)];
  const drop=(l)=>FD.th*Math.cos(l[0]*D2R)+FD.sh*Math.cos((l[0]+l[1])*D2R);
- const hy=gy-Math.max(drop(P.la),drop(P.lb))*s-(o.lift||0);
+ const hy=gy-Math.max(drop(P.la),drop(P.lb))*s-(P.lift||0)*s-(o.lift||0);
  const H0=[x,hy],tu=up(P.tors),S=[H0[0]+tu[0]*FD.tl*s,H0[1]+tu[1]*FD.tl*s];
  const hu=up(P.tors+P.head),r=FD.hr*s,Hc=[S[0]+hu[0]*(FD.hr+FD.nk)*s,S[1]+hu[1]*(FD.hr+FD.nk)*s];
  const limb=(o0,a1,bend,l1,l2)=>{const d1=dn(a1),e=[o0[0]+d1[0]*l1*s,o0[1]+d1[1]*l1*s],d2=dn(a1+bend);return[o0,e,[e[0]+d2[0]*l2*s,e[1]+d2[1]*l2*s]]};
@@ -159,12 +209,42 @@ function Fig(P,x,gy,s,face,o={}){
   aL:limb(S,P.a[0],P.a[1],FD.ua,FD.fa),bL:limb(S,P.b[0],P.b[1],FD.ua,FD.fa),
   laL:limb(H0,P.la[0],P.la[1],FD.th,FD.sh),lbL:limb(H0,P.lb[0],P.lb[1],FD.th,FD.sh)};
  const sd=o.seed||11,w=7.2*Math.max(.7,Math.min(1,s*.8+.25)),st=[];
+ const pr=P.prop||'none',ln=(x1,y1,x2,y2,k,ww)=>mkStroke([[x1,y1],[x2,y2]],ww||w*.85,INK,sd+40+k,1);
+ const X=(d)=>x+f*d*s;                       // x at d body-units in front of the hips
+ // furniture: drawn first (behind the body), anchored to the ground line, not to the hips
+ if(pr==='stool'||pr==='chair'||pr==='desk'){
+  const seat=gy-76*s;
+  st.push(ln(X(-28),seat,X(32),seat,0,w*1.1),ln(X(-22),seat,X(-27),gy,1),ln(X(26),seat,X(31),gy,2));
+  if(pr==='chair')st.push(ln(X(-28),seat,X(-31),seat-110*s,3))}
+ if(pr==='desk'){
+  const top=gy-130*s;
+  st.push(ln(X(84),top,X(236),top,4,w*1.2),ln(X(92),top,X(92),gy,5),ln(X(228),top,X(228),gy,6))}
+ if(pr==='door'){
+  const x0=Math.min(X(118),X(226)),dw=108*s,top=gy-270*s;
+  rectS(x0,top,dw,gy-top,INK,w*.9,sd+50).forEach(q=>st.push(q));
+  st.push(ln(X(206),gy-135*s,X(206),gy-122*s,7,w))}
  st.push(circS(Hc[0],Hc[1],r,sd,INK,w,1.08,-2.2));
  st.push(mkStroke([[S[0]-tu[0]*0,S[1]],[Hc[0]-hu[0]*r,Hc[1]-hu[1]*r]],w,INK,sd+1));
  const midT=[(S[0]+H0[0])/2+f*P.tors*.18*s,(S[1]+H0[1])/2];
  st.push(mkStroke([S,midT,H0],w+.6,INK,sd+2));
  st.push(mkStroke(J.laL,w,INK,sd+3));st.push(mkStroke(J.lbL,w,INK,sd+4));
  st.push(mkStroke(J.bL,w,INK,sd+5));st.push(mkStroke(J.aL,w,INK,sd+6));
+ // held props: drawn after the limbs, anchored to a hand
+ const hb=J.bL[2],ha=J.aL[2];
+ if(pr==='book'){
+  const cx=(ha[0]+hb[0])/2,cy=(ha[1]+hb[1])/2,pg=(P0,P1,P2,P3,k)=>polyS([P0,P1,P2,P3],INK,w*.8,sd+60+k);
+  pg([cx-40*s,cy-26*s],[cx,cy-18*s],[cx,cy+12*s],[cx-40*s,cy+4*s],0).forEach(q=>st.push(q));
+  pg([cx,cy-18*s],[cx+40*s,cy-26*s],[cx+40*s,cy+4*s],[cx,cy+12*s],5).forEach(q=>st.push(q))}
+ if(pr==='book-shut'){
+  rectS(hb[0]-17*s,hb[1]-26*s,34*s,50*s,INK,w*.8,sd+70).forEach(q=>st.push(q));
+  st.push(ln(hb[0]-17*s+8*s,hb[1]-26*s,hb[0]-17*s+8*s,hb[1]+24*s,8,w*.6))}
+ if(pr==='staff'){
+  const top=gy-300*s;
+  st.push(ln(hb[0],gy,hb[0],top,9,w),mkStroke([[hb[0],top],[hb[0]+f*14*s,top-22*s],[hb[0]+f*36*s,top-18*s],[hb[0]+f*40*s,top+8*s]],w,INK,sd+80))}
+ if(pr==='sickle'){
+  st.push(ln(hb[0]-f*10*s,hb[1]-6*s,hb[0],hb[1],10,w),mkStroke([[hb[0],hb[1]],[hb[0]+f*22*s,hb[1]-6*s],[hb[0]+f*44*s,hb[1]+6*s],[hb[0]+f*54*s,hb[1]+32*s]],w,INK,sd+81))}
+ if(pr==='seeds'){
+  for(let i=0;i<6;i++){const qx=hb[0]+f*(26+i*17)*s,qy=hb[1]+(-18+(i%3)*16+i*4)*s;st.push(mkStroke([[qx,qy],[qx+f*8*s,qy+4*s]],w*.6,INK,sd+90+i,.4))}}
  if(o.dress){const k=s*40;st.push(mkStroke([H0,[H0[0]-f*k*.9,H0[1]+k*2.0]],w*.8,INK,sd+20),mkStroke([H0,[H0[0]+f*k*1.2,H0[1]+k*2.0]],w*.8,INK,sd+21),mkStroke([[H0[0]-f*k*.9,H0[1]+k*2.0],[H0[0]+f*k*1.2,H0[1]+k*2.0]],w*.8,INK,sd+22))}
  if(o.tie){const d=[S[0]*.0+(H0[0]-S[0]),(H0[1]-S[1])],l=Math.hypot(d[0],d[1]);const ux=d[0]/l,uy=d[1]/l;
   st.push(mkStroke([[S[0]+ux*8*s,S[1]+uy*8*s],[S[0]+ux*16*s,S[1]+uy*16*s]],10*s,o.tie,sd+30),mkStroke([[S[0]+ux*20*s,S[1]+uy*20*s],[S[0]+ux*52*s,S[1]+uy*52*s]],13*s,o.tie,sd+31))}

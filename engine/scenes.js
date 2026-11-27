@@ -68,7 +68,7 @@ function compileScenes(){
   prev=cur});
  PK.push({t:DUR+5,x:(prev&&prev.x)||960});
  PK.sort((a,b)=>a.t-b.t);
- pose.sort((a,b)=>a[0]-b[0]);pose.forEach((q,i)=>{if(!POSE[q[1]])ERR.push('unknown pose "'+q[1]+'"');PPOSE.push(q)});if(!PPOSE.length)PPOSE.push([0,'idle']);
+ pose.sort((a,b)=>a[0]-b[0]);pose.forEach((q,i)=>{if(!POSE[q[1]])ERR.push('unknown pose "'+q[1]+'" (valid: '+Object.keys(POSE).join(', ')+')');PPOSE.push(q)});if(!PPOSE.length)PPOSE.push([0,'idle']);
  // sfx
  SCN.forEach((sc,i)=>{if(sc.headline)FX.push({t:sc.start+.1,type:'scratch',dur:1.2});
   sc.cues.forEach(c=>{const ty=FXKEY[c.k];if(ty)FX.push({t:c.t,type:ty,dur:ty==='scratch'?.5:.3})});

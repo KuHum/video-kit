@@ -111,6 +111,23 @@ jobs:
           PY
           python tools/kit.py check "${{ inputs.project }}"
 
+      - name: Audio self-test
+        timeout-minutes: 10
+        run: |
+          set -euo pipefail
+          cd "$KIT_DIR"
+          python tools/kit.py selftest "${{ inputs.project }}"
+
+      - name: Restore rendered chapters
+        id: segcache
+        if: inputs.mode == 'render'
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            ${{ inputs.kit_dir }}/${{ inputs.project }}/work/seg
+            ${{ inputs.kit_dir }}/${{ inputs.project }}/work/music.wav
+          key: seg-${{ hashFiles(format('{0}/engine/*.js', inputs.kit_dir), format('{0}/{1}/work/timing.json', inputs.kit_dir, inputs.project), format('{0}/{1}/scenes/*.js', inputs.kit_dir, inputs.project), format('{0}/{1}/project.json', inputs.kit_dir, inputs.project)) }}
+
       - name: Render master
         if: inputs.mode == 'render'
         timeout-minutes: 120
@@ -134,6 +151,16 @@ jobs:
         run: |
           cd "$KIT_DIR"
           python tools/kit.py verify "${{ inputs.project }}"
+
+      - name: Save rendered chapters
+        if: always() && inputs.mode == 'render' && steps.segcache.outputs.cache-hit != 'true' && steps.segcache.outputs.cache-primary-key != ''
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            ${{ inputs.kit_dir }}/${{ inputs.project }}/work/seg
+            ${{ inputs.kit_dir }}/${{ inputs.project }}/work/music.wav
+          key: ${{ steps.segcache.outputs.cache-primary-key }}
 
       - name: Render preview contact sheets
         if: inputs.mode == 'preview'

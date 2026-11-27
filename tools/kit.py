@@ -224,9 +224,11 @@ def lufs(path):
 
 def write_wav(path, chunks):
     import wave
-    f = wave.open(path, 'wb'); f.setnchannels(1); f.setsampwidth(2); f.setframerate(48000)
+    tmp = path + '.part.wav'
+    f = wave.open(tmp, 'wb'); f.setnchannels(1); f.setsampwidth(2); f.setframerate(48000)
     for c in chunks: f.writeframes(c)
     f.close()
+    os.replace(tmp, path)
 
 def make_stems(P, html, T, want_music=True):
     dur = T['duration']; edges = list(range(0, int(dur), 120)) + [dur]
@@ -235,7 +237,9 @@ def make_stems(P, html, T, want_music=True):
         for which in (['music'] if want_music else []) + ['sfx']:
             ch = []
             for a, b in zip(edges[:-1], edges[1:]):
+                t0 = time.time()
                 ch.append(base64.b64decode(await pg.evaluate('window.stemB64("%s",%f,%f)' % (which, a, b))))
+                say('  %-5s %5.0f-%5.0f s  %5.1f s' % (which, a, b, time.time() - t0))
             res[which] = ch
         return res
     return with_page(html, go)
@@ -568,6 +572,9 @@ def main():
     s = sp.add_parser('new'); s.add_argument('project'); s.add_argument('--title'); s.set_defaults(f=cmd_new)
     s = sp.add_parser('prep'); s.add_argument('project'); s.add_argument('--min-pause', type=float, default=.18); s.add_argument('--no-srt', action='store_true'); s.set_defaults(f=cmd_prep)
     s = sp.add_parser('check'); s.add_argument('project'); s.set_defaults(f=lambda a: sys.exit(0 if cmd_check(a) else 1))
+    s = sp.add_parser('selftest', help='fast audio regression test (seconds, not a full render)')
+    s.add_argument('project', nargs='?', default='examples/pastor')
+    s.set_defaults(f=lambda a: sys.exit(__import__('selftest').main([a.project])))
     s = sp.add_parser('preview'); s.add_argument('project'); s.add_argument('--chapter'); s.add_argument('--scene'); s.set_defaults(f=cmd_preview)
     s = sp.add_parser('build'); s.add_argument('project'); s.set_defaults(f=cmd_build)
     s = sp.add_parser('render'); s.add_argument('project'); s.add_argument('--chapters', help='e.g. 1,2 (default: all)'); s.add_argument('--workers', type=int, default=0, help='parallel chapters; 0 = auto (1 on 2 cores, up to 4)'); s.add_argument('--crf', default='20'); s.add_argument('--force', action='store_true'); s.add_argument('--small', action='store_true', help='also write a 720p smaller copy'); s.set_defaults(f=cmd_render)

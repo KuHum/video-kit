@@ -108,7 +108,12 @@ extras:[
 ## The lead character
 One character (a pastor with a blue tie by default; change `"lead"` in `project.json`) appears across scenes, walks into the next scene while the page scrolls, and acts with poses.
 * Each template has a default position (`L`, `C`, `R`) or none. Override with `lead:{ slot:'C' }`, hide with `lead:false`, show where there is none with `lead:{ slot:'R' }`.
-* Poses: `idle` `say` `think` `shrug` `stop` `point` `slump` `carry` `cele` `anx` `front` `hold`.
+* Poses: `idle` `say` `think` `shrug` `stop` `point` `slump` `carry` `cele` `anx` `front` `hold` (original), plus:
+  low and seated: `sit` (stool, attentive), `sit-desk` (writing or studying at a desk), `sit-floor` (on the ground, listening), `squat` (crouched), `cower` (afraid, arms over head), `kneel` (humble, waiting), `kneel-pray` (kneeling with hands clasped).
+  moving: `run` (hurry, flight), `jump` (airborne), `jump-joy` (airborne celebration).
+  worship and feeling: `pray` (standing, head bowed), `pray-up` (both hands raised, praise), `bless` (one hand raised high), `weep` (hands over face), `give` (offering, leaning in), `receive` (cupped hands, head up), `arms-crossed` (refusal), `recoil` (fear, leaning back).
+  scripture actions (each draws its own prop): `read` (open book), `preach` (arm raised, closed book), `shepherd` (staff), `knock` (a door), `sow` (scattering seed), `reap` (bent with a sickle).
+  Poses with a prop leave about 250 px free in front of the figure (desk, door and seeds extend forward).
   `lead:{ pose:'think' }` or a sequence `lead:{ pose:[ ['s2:singleness','think'], ['s2:stop','stop'] ] }`.
 * `lead:{ who:'scribe' }` makes the lead look like another person for that scene (Paul, a prophet). Looks: `pastor` (blue tie), `man`, `official` (red tie), `scribe` (beard + scroll), `elder` (beard), `teacher` (beret), `woman` (red scarf, dress), `child`.
 * `lead:{ face:-1 }` makes the lead face left.
