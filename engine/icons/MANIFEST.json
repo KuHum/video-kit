@@ -1,5 +1,45 @@
 [
   {
+    "name": "bug",
+    "source": "tabler:bug",
+    "collection": "tabler",
+    "collection_name": "Tabler Icons",
+    "author": "Pawe\u0142 Kuna",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "svg_url": "https://api.iconify.design/tabler/bug.svg",
+    "sha256": "df300914396ca2d5976858954b431d3aad51f1b34476c5e6aa41a600050949be",
+    "fetched_at": "2026-11-27T01:17:12Z",
+    "bbox": {
+      "x": 3.0,
+      "y": 5.0,
+      "w": 18.0,
+      "h": 15.0
+    },
+    "subpaths": 9,
+    "attribution_required": false
+  },
+  {
+    "name": "cap",
+    "source": "lucide:graduation-cap",
+    "collection": "lucide",
+    "collection_name": "Lucide",
+    "author": "Lucide Contributors",
+    "license": "ISC",
+    "license_url": "https://github.com/lucide-icons/lucide/blob/main/LICENSE",
+    "svg_url": "https://api.iconify.design/lucide/graduation-cap.svg",
+    "sha256": "50b191c6b004c672068ce320df8aafcf97a30f4ae404c6ba038ae767ab9c3400",
+    "fetched_at": "2026-11-27T01:18:05Z",
+    "bbox": {
+      "x": 2.0,
+      "y": 5.0,
+      "w": 20.0,
+      "h": 14.0
+    },
+    "subpaths": 3,
+    "attribution_required": false
+  },
+  {
     "name": "coat",
     "source": "tabler:shirt",
     "collection": "tabler",
@@ -40,6 +80,66 @@
     "attribution_required": false
   },
   {
+    "name": "door",
+    "source": "tabler:door",
+    "collection": "tabler",
+    "collection_name": "Tabler Icons",
+    "author": "Pawe\u0142 Kuna",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "svg_url": "https://api.iconify.design/tabler/door.svg",
+    "sha256": "20a8f77b78e65d57d20445a8e8bbb4cd81019c060faff63aa0cfc5b7a6963994",
+    "fetched_at": "2026-11-27T01:17:31Z",
+    "bbox": {
+      "x": 3.0,
+      "y": 3.0,
+      "w": 18.0,
+      "h": 18.0
+    },
+    "subpaths": 3,
+    "attribution_required": false
+  },
+  {
+    "name": "exam",
+    "source": "tabler:clipboard-check",
+    "collection": "tabler",
+    "collection_name": "Tabler Icons",
+    "author": "Pawe\u0142 Kuna",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "svg_url": "https://api.iconify.design/tabler/clipboard-check.svg",
+    "sha256": "e8a29b6ef7d15edddd4ec10ff61c989f07603eb91bfc0a070b706fdb01f9dccb",
+    "fetched_at": "2026-11-27T01:17:35Z",
+    "bbox": {
+      "x": 5.0,
+      "y": 3.0,
+      "w": 14.0,
+      "h": 18.0
+    },
+    "subpaths": 3,
+    "attribution_required": false
+  },
+  {
+    "name": "extinguisher",
+    "source": "tabler:fire-extinguisher",
+    "collection": "tabler",
+    "collection_name": "Tabler Icons",
+    "author": "Pawe\u0142 Kuna",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "svg_url": "https://api.iconify.design/tabler/fire-extinguisher.svg",
+    "sha256": "28ed46ec923e6ba810c6b82e9038d19463c64ec3d6114290b3df7d2d1a704697",
+    "fetched_at": "2026-11-27T01:17:23Z",
+    "bbox": {
+      "x": 6.0,
+      "y": 3.0,
+      "w": 10.0,
+      "h": 18.0
+    },
+    "subpaths": 5,
+    "attribution_required": false
+  },
+  {
     "name": "gavel",
     "source": "tabler:gavel",
     "collection": "tabler",
@@ -57,6 +157,106 @@
       "h": 18.1
     },
     "subpaths": 5,
+    "attribution_required": false
+  },
+  {
+    "name": "glass",
+    "source": "tabler:glass-full",
+    "collection": "tabler",
+    "collection_name": "Tabler Icons",
+    "author": "Pawe\u0142 Kuna",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "svg_url": "https://api.iconify.design/tabler/glass-full.svg",
+    "sha256": "1c2a5bae16347eb40d6e4ca6656f3d034ef5b04cf45626c42ff2307253190ad1",
+    "fetched_at": "2026-11-27T01:17:16Z",
+    "bbox": {
+      "x": 6.0,
+      "y": 3.0,
+      "w": 12.0,
+      "h": 18.0
+    },
+    "subpaths": 4,
+    "attribution_required": false
+  },
+  {
+    "name": "glasses",
+    "source": "lucide:glasses",
+    "collection": "lucide",
+    "collection_name": "Lucide",
+    "author": "Lucide Contributors",
+    "license": "ISC",
+    "license_url": "https://github.com/lucide-icons/lucide/blob/main/LICENSE",
+    "svg_url": "https://api.iconify.design/lucide/glasses.svg",
+    "sha256": "ba7f54c56454318c2617c99c64f5f7da5b1bba65e582e376e787a4db6e26a6bd",
+    "fetched_at": "2026-11-27T01:18:02Z",
+    "bbox": {
+      "x": 2.0,
+      "y": 5.0,
+      "w": 20.0,
+      "h": 14.0
+    },
+    "subpaths": 5,
+    "attribution_required": false
+  },
+  {
+    "name": "hook",
+    "source": "tabler:fish-hook",
+    "collection": "tabler",
+    "collection_name": "Tabler Icons",
+    "author": "Pawe\u0142 Kuna",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "svg_url": "https://api.iconify.design/tabler/fish-hook.svg",
+    "sha256": "f80e4209c26f8409f9e2cbb343623014075e0d70fddb8f3fa80e996717b2d26e",
+    "fetched_at": "2026-11-27T01:17:41Z",
+    "bbox": {
+      "x": 6.0,
+      "y": 3.0,
+      "w": 12.0,
+      "h": 17.0
+    },
+    "subpaths": 3,
+    "attribution_required": false
+  },
+  {
+    "name": "hourglass",
+    "source": "tabler:hourglass",
+    "collection": "tabler",
+    "collection_name": "Tabler Icons",
+    "author": "Pawe\u0142 Kuna",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "svg_url": "https://api.iconify.design/tabler/hourglass.svg",
+    "sha256": "6d653377756e5aaefcd5167f99d7f1fc278e511ec04411d5f8ef6a9449cf617b",
+    "fetched_at": "2026-11-27T01:17:19Z",
+    "bbox": {
+      "x": 6.0,
+      "y": 3.0,
+      "w": 12.0,
+      "h": 18.0
+    },
+    "subpaths": 4,
+    "attribution_required": false
+  },
+  {
+    "name": "microphone",
+    "source": "tabler:microphone",
+    "collection": "tabler",
+    "collection_name": "Tabler Icons",
+    "author": "Pawe\u0142 Kuna",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "svg_url": "https://api.iconify.design/tabler/microphone.svg",
+    "sha256": "fefcf0af6f4f0d4e8b6776340fa9e8ee2416978a93e47b456a9731ed4dcc74b6",
+    "fetched_at": "2026-11-27T01:17:21Z",
+    "bbox": {
+      "x": 5.0,
+      "y": 2.0,
+      "w": 14.0,
+      "h": 19.0
+    },
+    "subpaths": 4,
     "attribution_required": false
   },
   {
@@ -80,6 +280,26 @@
     "attribution_required": false
   },
   {
+    "name": "people",
+    "source": "tabler:users",
+    "collection": "tabler",
+    "collection_name": "Tabler Icons",
+    "author": "Pawe\u0142 Kuna",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "svg_url": "https://api.iconify.design/tabler/users.svg",
+    "sha256": "c556a26eedc5ab288c054d6c1d16dcedac9ea4be353fe28593ee7cfb94b98fb7",
+    "fetched_at": "2026-11-27T01:17:34Z",
+    "bbox": {
+      "x": 3.0,
+      "y": 3.0,
+      "w": 18.0,
+      "h": 18.0
+    },
+    "subpaths": 4,
+    "attribution_required": false
+  },
+  {
     "name": "song",
     "source": "tabler:music",
     "collection": "tabler",
@@ -97,6 +317,66 @@
       "h": 16.0
     },
     "subpaths": 4,
+    "attribution_required": false
+  },
+  {
+    "name": "sprout",
+    "source": "tabler:seedling",
+    "collection": "tabler",
+    "collection_name": "Tabler Icons",
+    "author": "Pawe\u0142 Kuna",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "svg_url": "https://api.iconify.design/tabler/seedling.svg",
+    "sha256": "1ad26546e1e4578d03a3b5cc2bba9dca2220981e406a364e3027b71d979a4584",
+    "fetched_at": "2026-11-27T01:17:26Z",
+    "bbox": {
+      "x": 3.0,
+      "y": 4.0,
+      "w": 18.0,
+      "h": 16.0
+    },
+    "subpaths": 3,
+    "attribution_required": false
+  },
+  {
+    "name": "target",
+    "source": "tabler:target",
+    "collection": "tabler",
+    "collection_name": "Tabler Icons",
+    "author": "Pawe\u0142 Kuna",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "svg_url": "https://api.iconify.design/tabler/target.svg",
+    "sha256": "83fe91e15e14dc803d75fd082ad65416408b984c1f6e13e390edfae8bba796a7",
+    "fetched_at": "2026-11-27T01:17:29Z",
+    "bbox": {
+      "x": 3.0,
+      "y": 3.0,
+      "w": 18.0,
+      "h": 18.0
+    },
+    "subpaths": 3,
+    "attribution_required": false
+  },
+  {
+    "name": "tools",
+    "source": "tabler:tools",
+    "collection": "tabler",
+    "collection_name": "Tabler Icons",
+    "author": "Pawe\u0142 Kuna",
+    "license": "MIT",
+    "license_url": "https://github.com/tabler/tabler-icons/blob/master/LICENSE",
+    "svg_url": "https://api.iconify.design/tabler/tools.svg",
+    "sha256": "404174421d1af847a008f1ecefe00e686a4fb13ea3ba78ea92d2e62d3e43d8aa",
+    "fetched_at": "2026-11-27T01:17:39Z",
+    "bbox": {
+      "x": 3.0,
+      "y": 3.0,
+      "w": 18.0,
+      "h": 18.0
+    },
+    "subpaths": 6,
     "attribution_required": false
   }
 ]
