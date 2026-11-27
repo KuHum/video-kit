@@ -138,13 +138,6 @@ jobs:
             --workers "${{ inputs.workers }}" \
             --crf "${{ inputs.crf }}"
 
-      - name: Build the player page
-        if: inputs.mode == 'render'
-        timeout-minutes: 10
-        run: |
-          cd "$KIT_DIR"
-          python tools/kit.py build "${{ inputs.project }}"
-
       - name: Verify the finished file
         if: inputs.mode == 'render'
         run: |

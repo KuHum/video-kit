@@ -44,10 +44,10 @@ What happens:
 
 1. `--push` commits the kit folder and the workflow, then pushes the current branch.
 2. The workflow runs on `ubuntu-latest`: installs ffmpeg, Python dependencies and
-   Chromium, renders every chapter with 4 parallel workers, builds the player page,
-   checks the file with `ffprobe` and `ebur128`, and uploads everything as an artifact.
-3. The command waits, downloads the artifact, copies the MP4, the thumbnail and the
-   thumbnail and the player page into `projects/my-article/out/`, then runs `verify`.
+   Chromium, renders every chapter with 4 parallel workers, checks the file with
+   `ffprobe` and `ebur128`, and uploads the video and thumbnail as an artifact.
+3. The command waits, downloads the artifact, copies the MP4 and the thumbnail into
+   `projects/my-article/out/`, then runs `verify`.
 
 Useful options:
 

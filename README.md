@@ -22,7 +22,7 @@ python3 tools/kit.py selftest projects/my-article # 10-second audio regression c
 python3 tools/kit.py preview projects/my-article --chapter ch01   # contact sheets of frames
 python3 tools/kit.py cloud render projects/my-article --push      # master render on GitHub Actions
 ```
-Output lands in `projects/my-article/out/`: the MP4, the small MP4, the thumbnail PNG and the player page. `build` makes the playable HTML page; `verify` re-probes the finished MP4 (codecs, duration, loudness).
+Output lands in `projects/my-article/out/`: the 720p MP4 and the thumbnail PNG (`--master` adds a 1080p copy). `verify` re-probes the finished MP4 (codecs, resolution, duration, loudness).
 
 The heavy step is `cloud render`. It pushes the project, renders on a 4-core GitHub runner, downloads the result and verifies it — so a 2-core laptop stays responsive. Use `render` only as the offline fallback.
 
@@ -58,7 +58,7 @@ The master render is the only expensive step, and it does not have to run on you
 python3 tools/kit.py cloud render projects/my-article --push
 ```
 
-One-time setup and all options are in [docs/CLOUD_RENDER.md](docs/CLOUD_RENDER.md). In short: log in with `gh auth login`, run `python3 tools/kit.py cloud install`, commit and push the workflow. After that, `cloud render` pushes, waits, downloads the MP4/thumbnail/player page into `out/`, and verifies the file. `cloud preview` does the same for contact sheets when Playwright is not installed locally.
+One-time setup and all options are in [docs/CLOUD_RENDER.md](docs/CLOUD_RENDER.md). In short: log in with `gh auth login`, run `python3 tools/kit.py cloud install`, commit and push the workflow. After that, `cloud render` pushes, waits, downloads the MP4 and thumbnail into `out/`, and verifies the file. `cloud preview` does the same for contact sheets when Playwright is not installed locally.
 
 A **public** repository publishes the article, the voiceover and the scenes. Keep narration you do not want public in a private repository.
 

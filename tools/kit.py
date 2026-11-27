@@ -146,14 +146,6 @@ def build_html(P, embed_audio, dest):
     open(dest, 'w', encoding='utf-8').write(html)
     return dest
 
-def cmd_build(a):
-    P = Project(a.project)
-    if not cmd_check(P, quiet=True): cmd_check(P); die('Fix the errors above first.')
-    os.makedirs(P.out, exist_ok=True)
-    dest = os.path.join(P.out, P.name + '-player.html')
-    build_html(P, True, dest)
-    say('Player page: %s  (%.1f MB). Open it in a browser to play it with the voiceover.' % (os.path.relpath(dest), os.path.getsize(dest) / 1e6))
-
 # ---------------------------------------------------------------- browser helpers
 def with_page(html, fn):
     import asyncio
@@ -520,7 +512,7 @@ def cmd_cloud(a):
     for base, _, files in os.walk(tmp):
         for f in files:
             low = f.lower()
-            if not low.endswith(('.mp4', '.png', '.html')): continue
+            if not low.endswith(('.mp4', '.png')): continue
             dest = os.path.join(P.work, 'preview') if os.path.basename(base) == 'preview' else P.out
             os.makedirs(dest, exist_ok=True)
             shutil.copy2(os.path.join(base, f), os.path.join(dest, f)); got.append(os.path.join(dest, f))
@@ -579,7 +571,6 @@ def main():
     s.add_argument('project', nargs='?', default='examples/pastor')
     s.set_defaults(f=lambda a: sys.exit(__import__('selftest').main([a.project])))
     s = sp.add_parser('preview'); s.add_argument('project'); s.add_argument('--chapter'); s.add_argument('--scene'); s.set_defaults(f=cmd_preview)
-    s = sp.add_parser('build'); s.add_argument('project'); s.set_defaults(f=cmd_build)
     s = sp.add_parser('render'); s.add_argument('project'); s.add_argument('--chapters', help='e.g. 1,2 (default: all)'); s.add_argument('--workers', type=int, default=0, help='parallel chapters; 0 = auto (1 on 2 cores, up to 4)'); s.add_argument('--crf', default='24', help='quality of the delivered 720p file (lower = bigger/better)'); s.add_argument('--master', action='store_true', help='also write a 1080p master (<name>-1080.mp4)'); s.add_argument('--force', action='store_true'); s.add_argument('--small', action='store_true', help=argparse.SUPPRESS); s.set_defaults(f=cmd_render)
     s = sp.add_parser('thumb'); s.add_argument('project'); s.add_argument('--time', type=float); s.add_argument('--title'); s.set_defaults(f=cmd_thumb)
     s = sp.add_parser('verify', help='probe the finished MP4: codecs, duration, loudness'); s.add_argument('project'); s.set_defaults(f=cmd_verify)
