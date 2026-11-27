@@ -41,14 +41,14 @@ function voiceS(ac,dest,e,when,NB){
  else if(e.type==='tick'){const o=ac.createOscillator();o.type='square';o.frequency.value=1900;const f=ac.createBiquadFilter();f.type='bandpass';f.frequency.value=2000;o.connect(f);f.connect(g);env(g,when,.002,.03,.22);o.start(when);o.stop(when+.08)}
  else if(e.type==='boing'){const o=ac.createOscillator(),l=ac.createOscillator(),lg=ac.createGain();o.frequency.setValueAtTime(220,when);o.frequency.exponentialRampToValueAtTime(560,when+.12);o.frequency.exponentialRampToValueAtTime(240,when+.5);l.frequency.value=18;lg.gain.value=14;l.connect(lg);lg.connect(o.frequency);o.connect(g);env(g,when,.01,.5,.3);o.start(when);l.start(when);o.stop(when+.6);l.stop(when+.6)}}
 /* schedule everything from time `from` (seconds on master audio); out: {m:musicBus, s:sfxBus} */
-function scheduleAll(ac,bus,from,withMusic=true,withSfx=true,t0=ac.currentTime+.05){
+function scheduleAll(ac,bus,from,withMusic=true,withSfx=true,t0=ac.currentTime+.05,to=DUR){
  const NB=mkNoise(ac);const at=t=>t0+(t-from);
- if(withMusic){for(const e of MUS){if(e.t<from-.01)continue;voiceM(ac,bus.m,e,at(e.t),NB)}
-  const mg=bus.mg;mg.gain.setValueAtTime(duckAt(from),t0);for(let t=Math.ceil(from*20)/20;t<=DUR;t+=.05)mg.gain.linearRampToValueAtTime(duckAt(t),at(t))}
- if(withSfx){for(const e of FX){if(e.t<from-.01)continue;voiceS(ac,bus.s,e,at(e.t),NB)}}}
+ if(withMusic){for(const e of MUS){if(e.t<from-.01)continue;if(e.t>to+.01)break;voiceM(ac,bus.m,e,at(e.t),NB)}
+  const mg=bus.mg,te=Math.min(DUR,to);mg.gain.setValueAtTime(duckAt(from),t0);for(let t=Math.ceil(from*20)/20;t<=te;t+=.05)mg.gain.linearRampToValueAtTime(duckAt(t),at(t))}
+ if(withSfx){for(const e of FX){if(e.t<from-.01)continue;if(e.t>to+.01)break;voiceS(ac,bus.s,e,at(e.t),NB)}}}
 /* render a stem for [a,b) seconds (chunked so long videos stay light); 4 s pre-roll lets notes ring across chunk edges */
 async function renderStemRange(which,a,b){
  const sr=48000,pre=a>0?4:0,from=a-pre,len=b-from,ac=new OfflineAudioContext(1,Math.ceil(len*sr),sr);
  const mg=ac.createGain(),m=ac.createGain(),s=ac.createGain();mg.connect(m);m.connect(ac.destination);s.connect(ac.destination);
- scheduleAll(ac,{m:mg,mg:mg,s:s},from,which==='music',which==='sfx',0);
+ scheduleAll(ac,{m:mg,mg:mg,s:s},from,which==='music',which==='sfx',0,b);
  const buf=await ac.startRendering();return buf.getChannelData(0).subarray(Math.round(pre*sr))}

@@ -45,7 +45,7 @@ concurrency:
 jobs:
   render:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 180
     env:
       PYTHONUNBUFFERED: "1"
       KIT_DIR: ${{ inputs.kit_dir }}
@@ -113,7 +113,7 @@ jobs:
 
       - name: Render master
         if: inputs.mode == 'render'
-        timeout-minutes: 60
+        timeout-minutes: 120
         run: |
           set -euo pipefail
           cd "$KIT_DIR"
