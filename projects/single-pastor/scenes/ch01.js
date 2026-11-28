@@ -9,14 +9,14 @@ SCENES.push(
     p:{ bubble:{ kind:'say', at:'s1:welcome@-0.2', items:[
          { icon:'scrollopen', text:'Bible truth', at:'s2:bible@-0.2' } ] } },
     extras:[ { text:'Uganda', x:1665, y:350, size:62, hl:true, at:'s2:uganda@-0.2' },
-             { img:'logo', x:1400, y:104, w:420, at:'s2:engaging@-0.2' } ] },
+             { img:'logo', x:1460, y:104, w:300, at:'s2:engaging@-0.2' } ] },
 
   // s3  Why your single pastor is probably a problem.
   // s4  Written and read by Humphrey Kutosi.
   { from:'s3', to:'s4', template:'title',
     p:{ text:'Why Your Single Pastor Is Probably a Problem', sub:'Humphrey Kutosi',
         at:'s3:why', subAt:'s4:written@-0.3' },
-    extras:[ { img:'logo', x:1400, y:104, w:420, at:'s3:why' } ] },
+    extras:[ { img:'logo', x:1460, y:104, w:300, at:'s3:why' } ] },
 
   // s5  It’s a question that never seems to die.
   // s6  About three Sundays back, one of our members at church asked me about it.
