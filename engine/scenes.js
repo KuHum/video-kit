@@ -68,7 +68,7 @@ function compileScenes(){
   prev=cur});
  PK.push({t:DUR+5,x:(prev&&prev.x)||960});
  PK.sort((a,b)=>a.t-b.t);
- pose.sort((a,b)=>a[0]-b[0]);pose.forEach((q,i)=>{if(!POSE[q[1]])ERR.push('unknown pose "'+q[1]+'" (valid: '+Object.keys(POSE).join(', ')+')');PPOSE.push(q)});if(!PPOSE.length)PPOSE.push([0,'idle']);
+ pose.forEach(q=>{if(q[2]!==undefined&&!(typeof q[2]==='number'&&q[2]>=.05&&q[2]<=2))ERR.push('pose cue "'+q[1]+'" at '+(+q[0]).toFixed(1)+' s: the third value is the seconds the change takes, a number from 0.05 to 2')});pose.sort((a,b)=>a[0]-b[0]);pose.forEach((q,i)=>{if(!POSE[q[1]])ERR.push('unknown pose "'+q[1]+'". Valid: '+Object.keys(POSE).join(', ')+'. Form: pose | pose+mood | pose+mood+effect | pose+mood+effect+effect (one mood, at most two effects, mood first). Moods: '+Object.keys(MOOD).join(', ')+'. Effects: '+EFFECT.join(', '));PPOSE.push(q)});if(!PPOSE.length)PPOSE.push([0,'idle']);
  // sfx
  SCN.forEach((sc,i)=>{if(sc.headline)FX.push({t:sc.start+.1,type:'scratch',dur:1.2});
   sc.cues.forEach(c=>{const ty=FXKEY[c.k];if(ty)FX.push({t:c.t,type:ty,dur:ty==='scratch'?.5:.3})});
@@ -79,17 +79,18 @@ function compileScenes(){
 }
 /* ---- lead actor (screen space, walks between scenes) ---- */
 let PST={J:null,vis:false};
-function leadState(t){
+function leadState(t,_lag){
  let k=0;for(let i=0;i<PK.length;i++)if(PK[i].t<=t)k=i;
  let vis=false,on=1,ont=0,who='pastor';
  for(let i=0;i<=k;i++){if(PK[i].vis===1){vis=true;on=PK[i].on;ont=PK[i].t}if(PK[i].vis===0)vis=false;if(PK[i].who)who=PK[i].who}
  if(!vis)return{vis:false};
  const a=PK[k];let b=PK[k+1];while(b&&b.t===a.t){b=PK[++k+1]}
- let x=a.x;if(b&&b.x!==undefined&&a.walk)x=lerp(a.x,b.x,eio(clamp((t-a.t)/(b.t-a.t))));
- let P=seqPose(PPOSE,t,.45);P=Object.assign({},P,{head:P.head+Math.sin(t*2.2)*1.5});
- if(a.walk&&b){const w=eio(clamp(Math.min((t-a.t)/.18,(b.t-t)/.18)));P=lerpPose(P,walkPose(t*a.walk,1,P),w)}
- const acc=ACC[who]||ACC.pastor,F=Fig(P,x,a.gy||900,1.5,a.face||1,Object.assign({seed:11},acc));
- return{vis:true,F,J:F.J,p:eo(clamp((t-ont)/on)),scroll:!!acc.scroll}}
+ let x=a.x;if(b&&b.x!==undefined&&a.walk)x=lerp(a.x,b.x,(LIFE.walk?walkEase:eio)(clamp((t-a.t)/(b.t-a.t))));
+ let P=seqPose(PPOSE,t,.45);const talk=LIFE.mouth&&seqTalk(PPOSE,t,.45);if(!LIFE.breathe)P=Object.assign({},P,{head:P.head+Math.sin(t*2.2)*1.5});
+ if(a.walk&&b){const w=eio(clamp(Math.min((t-a.t)/.18,(b.t-t)/.18)));P=lerpPose(P,walkPose(walkPhaseFor(x,a.x,b.x,t,a.walk,1.5),1,P,walkSwingFor(a.x,b.x,1.5)),w)}
+ const acc=ACC[who]||ACC.pastor,fo=Object.assign({seed:11,talk},acc);let F=Fig(P,x,a.gy||900,1.5,a.face||1,fo);
+ if(LIFE.cloth&&!_lag){const L0=leadState(Math.max(0,t-.12),true);if(L0.vis){const lag={tr:P.tors-L0.P.tors,hd:P.head-L0.P.head,sx:F.J.S[0]-L0.F.J.S[0],sy:F.J.S[1]-L0.F.J.S[1]};if(lag.tr||lag.hd||lag.sx||lag.sy)F=Fig(P,x,a.gy||900,1.5,a.face||1,Object.assign({lag},fo))}}
+ return{vis:true,F,J:F.J,P,x,p:eo(clamp((t-ont)/on)),scroll:!!acc.scroll}}
 /* ---- extras: free-placed callouts any scene can add ({text|icon|arrow, x, y, size, col, at}) ---- */
 const COLS={red:RED,blue:BLUE,gray:GR,ink:INK};
 function drawExtras(sc){
