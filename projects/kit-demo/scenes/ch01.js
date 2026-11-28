@@ -36,9 +36,9 @@ SCENES.push({ from:'s9', to:'s9', template:'talk', headline:'Now watch him walk'
   p:{ bubble:{ at:'s9', out:'s9:watch@+0.45', items:[ {text:'watch', at:'s9'} ] } } });
 
 SCENES.push({ from:'s10', to:'s10', template:'chain',
-  p:{ nodes:[ {label:'planted foot', at:'s10:planted'},
-              {label:'planned steps', at:'s10:planned'},
-              {label:'no skating', at:'s10:skates'} ] } });
+  p:{ nodes:[ {label:'planted', at:'s10:planted'},
+              {label:'planned', at:'s10:planned'},
+              {label:'no slide', at:'s10:skates'} ] } });
 
 SCENES.push({ from:'s11', to:'s11', template:'talk', headline:'The cloth trails',
   lead:{ pose:[['s11','stop'],['s11:tie','idle'],['s11:scarf','point']] },
