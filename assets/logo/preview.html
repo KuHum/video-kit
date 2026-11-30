@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Kutosi — write-on preview</title>
+<style>
+  html,body{margin:0;height:100%;background:#22201c;color:#e9e2d2;
+    font:14px/1.4 ui-sans-serif,system-ui,sans-serif}
+  #wrap{display:flex;flex-direction:column;height:100%}
+  #stage{flex:1;display:grid;place-items:center;min-height:0;padding:16px}
+  canvas{max-width:100%;max-height:100%;width:auto;height:auto;
+    box-shadow:0 10px 40px rgba(0,0,0,.5)}
+  #bar{display:flex;align-items:center;gap:12px;padding:10px 16px;background:#1a1916;
+    border-top:1px solid #33302a}
+  button{background:#2c2925;color:#e9e2d2;border:1px solid #444;border-radius:6px;
+    padding:6px 14px;cursor:pointer;font:inherit}
+  button:hover{background:#3a3630}
+  #scrub{flex:1;accent-color:#c8b48a}
+  #read{font-variant-numeric:tabular-nums;color:#a89f8b;min-width:170px}
+  label{color:#a89f8b;display:flex;align-items:center;gap:6px;cursor:pointer}
+  #hint{position:absolute;left:50%;top:18px;transform:translateX(-50%);
+    color:#8d8676;font-size:12px;letter-spacing:.04em}
+</style>
+</head>
+<body>
+<div id="wrap">
+  <div id="stage"><canvas id="cv" width="1920" height="1080"></canvas></div>
+  <div id="bar">
+    <button id="play">Pause</button>
+    <button id="replay">Replay</button>
+    <input id="scrub" type="range" min="0" max="3.2" step="0.0333" value="0">
+    <span id="read">0.00 / 3.20 s</span>
+    <label><input id="exact" type="checkbox"> exact fill only</label>
+    <label><input id="loop" type="checkbox" checked> loop</label>
+  </div>
+</div>
+<div id="hint">brush pass → exact fill settles in the last 0.45 s</div>
+
+<script src="logo-data.js"></script>
+<script src="../../engine/logo.js"></script>
+<script>
+var cv = document.getElementById('cv');
+window.ctx = cv.getContext('2d');
+var DUR = logoDuration();
+var t = 0, playing = true, last = 0;
+
+function frame(ts) {
+  var dt = last ? Math.min(0.1, (ts - last) / 1000) : 0;
+  last = ts;
+  if (playing) {
+    t += dt;
+    if (t >= DUR) { if (document.getElementById('loop').checked) t = 0; else { t = DUR; playing = false; setPlayLabel(); } }
+    document.getElementById('scrub').value = t.toFixed(4);
+  }
+  draw();
+  requestAnimationFrame(frame);
+}
+
+function draw() {
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.fillStyle = '#F4EFE4';
+  ctx.fillRect(0, 0, 1920, 1080);
+  if (document.getElementById('exact').checked) {
+    var L = window.LOGO;
+    ctx.save();
+    ctx.translate(960, 540); ctx.scale(0.45, 0.45);
+    ctx.translate(-L.box.w / 2, -L.box.h / 2);
+    ctx.translate(-L.origin.x, -L.origin.y);
+    ctx.fillStyle = '#1E1E1E';
+    L.paths.forEach(function (p) { ctx.fill(new Path2D(p.d), p.eo ? 'evenodd' : 'nonzero'); });
+    ctx.restore();
+  } else {
+    logoDraw(t, 960, 540, 0.45, { ctx: ctx });
+  }
+  document.getElementById('read').textContent = t.toFixed(2) + ' / ' + DUR.toFixed(2) + ' s';
+}
+
+function setPlayLabel() {
+  document.getElementById('play').textContent = playing ? 'Pause' : 'Play';
+}
+
+document.getElementById('play').onclick = function () {
+  if (!playing && t >= DUR) t = 0;
+  playing = !playing; last = 0; setPlayLabel();
+};
+document.getElementById('replay').onclick = function () { t = 0; playing = true; last = 0; setPlayLabel(); };
+document.getElementById('scrub').oninput = function (e) {
+  playing = false; setPlayLabel(); t = parseFloat(e.target.value);
+};
+document.getElementById('exact').onchange = draw;
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

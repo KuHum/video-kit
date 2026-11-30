@@ -95,7 +95,15 @@ function leadState(t,_lag){
 const COLS={red:RED,blue:BLUE,gray:GR,ink:INK};
 function drawExtras(sc){
  sc.extras.forEach((q,i)=>{const t0=A(q.at,sc.start),col=COLS[q.col]||INK;
-  if(q.img){const im=window.LOGOIMG;if(im){const w=A(q.w,440),h=w*im.height/im.width;ctx.save();ctx.globalAlpha=clamp((NOW-t0)/.7);ctx.drawImage(im,q.x,q.y,w,h);ctx.restore()}return}
+  if(q.img){const w=A(q.w,440),LG=window.LOGO,im=window.LOGOIMG;
+   const brush=window.logoDraw&&LG&&LG.strokes,h=w*(brush?LG.box.h/LG.box.w:(im?im.height/im.width:0));
+   let x=q.x,y=q.y;
+   if(x===undefined||y===undefined){const p=q.pos||'tr',m=A(q.m,96);
+    if(x===undefined)x=/l/.test(p)?m:/r/.test(p)?W-w-m:(W-w)/2;
+    if(y===undefined)y=/t/.test(p)?m:/b/.test(p)?H-h-m:(H-h)/2}
+   if(brush){ctx.save();logoDraw(q.write===false?99:NOW-t0,x+w/2,y+h/2,w/LG.box.w,{ctx});ctx.restore()}
+   else if(im){ctx.save();ctx.globalAlpha=clamp((NOW-t0)/.7);ctx.drawImage(im,x,y,w,h);ctx.restore()}
+   return}
   if(q.arrow){const k='xa'+sc._n+i;ink(G(k,()=>mkGroup(arrS(q.arrow[0],q.arrow[1],q.arrow[2],q.arrow[3],A(q.bend,0),COLS[q.col]||GR,6,20+i))),eo(K(t0,.5)));return}
   if(q.text){const size=fitSize(q.text,A(q.size,54),A(q.maxW,900)),w=tw(q.text,size),ax=q.align||'c',x0=ax==='c'?q.x-w/2:q.x;
    if(q.hl)HL(x0-14,q.y-size*.78,w+28,size*.98,t0+.3,.4,5+i);T(q.text,q.x,q.y,size,col,t0,.6,{align:ax})}

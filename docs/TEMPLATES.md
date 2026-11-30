@@ -102,8 +102,20 @@ extras:[
   { icon:'xmark',   x:1010, y:730, size:100, at:'s10:certificate@-0.1' },
   { icon:'church',  x:1620, ground:true, size:220, at:'s11:care' },                   // ground:true sits the icon on the ground line
   { arrow:[480,600, 700,700], bend:-40, at:'s5' },                                   // an arrow
-  { text:'warning', x:300, y:300, col:'red' } ]                                      // col: 'red' | 'blue' | 'gray'
+  { text:'warning', x:300, y:300, col:'red' },                                       // col: 'red' | 'blue' | 'gray'
+  { img:'logo',     x:1460, y:104, w:300, at:'s2:engaging@-0.2' } ]                   // the logo (see below)
 ```
+
+**The logo.** `{ img:'logo' }` shows the project's logo. With a brush-data file beside the mark (`assets/logo/logo-data.js`) it is *drawn on by the brush* over 3.2 s and settles onto the exact artwork; without that file it fades in as a still image after 0.7 s.
+```js
+{ img:'logo', pos:'tr', w:300, at:'s2:engaging@-0.2' }            // corner preset: tl | tr | bl | br | c
+{ img:'logo', x:1460, y:104, w:300, at:'s2:engaging@-0.2' }       // or place it exactly, top-left corner
+{ img:'logo', pos:'br', w:180, m:64, at:'s2:engaging@-0.2' }      // smaller; m = margin from the edge (default 96)
+{ img:'logo', pos:'tr', w:300, write:false, at:'s2:engaging' }    // shows the finished mark, no write-on
+```
+* **Size is one number: `w`.** The brush data is stored in the mark's own units, so any width from about 80 px up works and nothing needs regenerating. Omit `pos`/`x`/`y` and it sits top-right.
+* The write-on needs its full 3.2 s, so cue it at least 3.4 s before the scene ends, or use `write:false`.
+* The mark and its data live in `assets/logo/`; every project shares them through `"logo": "assets/logo/logo.svg"` in project.json.
 
 ## The lead character
 One character (a pastor with a blue tie by default; change `"lead"` in `project.json`) appears across scenes, walks into the next scene while the page scrolls, and acts with poses.

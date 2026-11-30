@@ -10,7 +10,7 @@ Hand-inked stick figures on warm paper (#F4EFE4). Ink black, soft graphite, and 
 2. **Short text.** Labels 1 to 4 words, headlines up to 7. Use the article's own words. No full sentences on screen (the narrator is already saying them).
 3. **No hook, no call to action, no logo** unless the project asks for them.
 4. **Real people.** Never draw a likeness of a real person. Use a generic figure with a name label. Do not caricature or mock anyone's appearance. Draw the *idea* someone stands for, not the person.
-5. **Brands and logos.** Never draw a real logo. Use a name label.
+5. **Brands and logos.** Never draw a real logo. Use a name label. Your own logo is the one exception: place it with the `img` cue and it writes itself on (see `extras` in TEMPLATES.md).
 6. **Sacred persons.** Do not draw God the Father, Jesus, the Holy Spirit or angels as figures. Use symbols: cross, open book, crown, flame, key, shield. (This is a default for Christian content; the author can change it in `project.json` notes for their own project.)
 7. **Scripture.** Show the reference and, at most, one to three short key phrases while the narrator reads. Never a whole verse. Use the `scripture` template.
 8. **Tone.** Calm and clear. The narration can be polemical; the drawings should not be cruel.
