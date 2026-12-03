@@ -1,0 +1,14 @@
+{
+  "name": "die-or-quit",
+  "title": "Preacher, Die or Quit",
+  "lead": "pastor",
+  "speak_headings": true,
+  "chapter_seconds": 60,
+  "music": true,
+  "sfx": true,
+  "thumbnail": {
+    "time": 644.4,
+    "title": "Die or Quit"
+  },
+  "logo": "assets/logo/logo.svg"
+}
