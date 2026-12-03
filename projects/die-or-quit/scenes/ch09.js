@@ -22,6 +22,6 @@ SCENES.push(
     extras:[ { text:'Jerusalem', x:380, y:760, size:44, at:'s98:jerusalem@-0.2' } ] },
 
   { from:'s99', to:'s99', template:'focus', headline:'Paul escaped', lead:false,
-    p:{ icon:'paul-basket', x:1100, size:230, at:'s99:lowered@-0.2',
-        label:'Paul in a basket', labelAt:'s99:lowered@-0.1' } }
+    p:{ icon:'paul-basket', x:1100, size:230, at:'scene',
+        label:'Paul in a basket', labelAt:'s99:paul@-0.2' } }
 );

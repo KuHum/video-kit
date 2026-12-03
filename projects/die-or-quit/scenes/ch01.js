@@ -31,8 +31,8 @@ SCENES.push(
              { text:'every sentence', x:300, y:760, size:40, col:'gray', at:'s8:sentence@-0.2' } ] },
 
   { from:'s9', to:'s9', template:'stat', lead:false,
-    p:{ big:'chest riddled with bullets', at:'s9:chest@-0.2', label:'near a pulpit', labelAt:'s9:pulpit@-0.2' },
-    extras:[ { icon:'target', x:260, y:300, size:90, at:'s9:bullets@-0.2' },
+    p:{ big:'chest riddled with bullets', at:'s9:whether@-0.2', label:'near a pulpit', labelAt:'s9:pulpit@-0.2' },
+    extras:[ { icon:'target', x:260, y:300, size:90, at:'s9:unless@-0.2' },
              { text:'for the sake of Christ', x:1480, y:790, size:40, col:'gray', at:'s9:christ@-0.2' } ] },
 
   { from:'s10', to:'s10', template:'title',

@@ -14,8 +14,8 @@ SCENES.push(
 
   { from:'s35', to:'s37', template:'scale', headline:'What is our motive?',
     lead:{ pose:[ ['s35:category@-0.2','think'], ['s36:motive@-0.2','point'], ['s37:pleasure@-0.2','think'] ] },
-    p:{ left:{ label:'Christ', icon:'cross-red', at:'s37:pleasure@-0.2' },
-        right:{ label:'glory', icon:'crown-gold', at:'s37:glory@-0.2' },
+    p:{ left:{ label:'Christ', icon:'cross-red', at:'s35:category@-0.2' },
+        right:{ label:'glory', icon:'crown-gold', at:'s35:category@-0.2' },
         tip:'right', tipAt:'s37:glory@+0.2' } },
 
   { from:'s38', to:'s38', template:'chain', headline:'Safety first', lead:false,

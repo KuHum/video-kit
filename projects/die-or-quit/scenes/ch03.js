@@ -34,7 +34,7 @@ SCENES.push(
              { text:'money', x:1600, y:820, size:40, at:'s28:money@-0.1' } ] },
 
   { from:'s29', to:'s30', template:'chain', headline:'Even to our own camp', lead:false,
-    p:{ nodes:[ { label:'the cancer', icon:'cell', at:'s29:cancer@-0.2' },
+    p:{ nodes:[ { label:'the cancer', icon:'cell', at:'s29' },
                 { label:'our own camp', icon:'church', at:'s29:camp@-0.2' },
                 { label:'their theology', icon:'book', at:'s30:theology@-0.2' },
                 { label:'not their scars', icon:'heart-crack', at:'s30:scars@-0.2' } ] } }

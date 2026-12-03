@@ -14,7 +14,7 @@ SCENES.push(
   { from:'s42', to:'s42', template:'story', headline:'The Nathan approach', lead:false,
     p:{ people:[ { name:'Nathan', who:'scribe', pose:'point', x:600, face:1, at:'s42:nathan@-0.2' } ],
         bubble:{ from:0, text:'You are the man', at:'s42:nathan@-0.2' } },
-    extras:[ { icon:'king-throne', x:1550, y:660, size:250, at:'s42:nathan@-0.2' } ] },
+    extras:[ { icon:'king-throne', x:1550, y:660, size:250, at:'s42:approach@-0.2' } ] },
 
   { from:'s43', to:'s44', template:'story', headline:'More alive than the living', lead:false,
     p:{ people:[ { name:'Janani Luwum', who:'elder', pose:'stop', x:800, face:1, at:'s43:luwum@-0.2' },
