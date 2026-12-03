@@ -13,9 +13,13 @@ SCENES.push(
     p:{ left:{ title:'activism', icon:'microphone', sub:'not pastoral work', at:'s77:objection@-0.2' },
         right:{ title:'real pastoral work', icon:'church', sub:'neutral, for all', at:'s77:objection@-0.2' } } },
 
-  { from:'s82', to:'s85', template:'crowd', headline:'All the prophets', lead:{ slot:'R',
-        pose:[ ['s82:prophets@-0.2','point'], ['s84:power@-0.2','preach'], ['s85:company@-0.2','cele'] ] },
-    p:{ n:6, mark:'rings', outlier:{ label:'a prophet', at:'s82:prophets@-0.2' } },
-    extras:[ { text:'truth to power', x:900, y:280, size:44, hl:true, at:'s84:power@-0.2' },
-             { text:'glad company', x:900, y:820, size:44, at:'s85:company@-0.2' } ] }
+  { from:'s82', to:'s85', template:'story', headline:'All the prophets', lead:false,
+    p:{ people:[
+         { who:'elder', pose:'idle', x:260, face:1, at:'s82:prophets@-0.2' },
+         { who:'elder', pose:'point', x:520, face:1, at:'s82:prophets@-0.2' },
+         { who:'scribe', pose:'idle', x:780, face:1, at:'s82:prophets@-0.2' },
+         { who:'elder', pose:'say', x:1040, face:1, at:'s82:prophets@-0.2' },
+         { who:'scribe', pose:'point', x:1300, face:1, at:'s82:prophets@-0.2' },
+         { who:'elder', pose:'say', x:1560, face:1, at:'s82:prophets@-0.2' } ] },
+    extras:[ { text:'truth to power', x:960, y:300, size:44, hl:true, at:'s84:power@-0.2' } ] }
 );

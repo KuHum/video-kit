@@ -4,10 +4,9 @@ SCENES.push(
     p:{ text:'Answering the Objections', sub:'a few objections',
         at:'s63:answering@-0.2', subAt:'s64:objections@-0.2' } },
 
-  { from:'s65', to:'s67', template:'compare', headline:'Objection 1',
-    lead:{ pose:[ ['s65:submit@-0.2','shrug'], ['s66:yes@-0.2','point'], ['s67:red@-0.2','stop'] ] },
-    p:{ left:{ title:'submit', icon:'shield', stamp:'Yes.', stampAt:'s66:yes@-0.2', at:'s65:submit@-0.2' },
-        right:{ title:'a red line', icon:'handstop', sub:'God or men', at:'s67:red@-0.2' } } },
+  { from:'s65', to:'s67', template:'story', headline:'A red line', lead:false,
+    p:{ people:[ { who:'pastor', pose:'squat', x:700, face:1, at:'s65:submit@-0.2' } ] },
+    extras:[ { icon:'red-line', x:950, y:882, size:240, at:'s67:red@-0.2' } ] },
 
   { from:'s68', to:'s71', template:'compare', headline:'The frog story',
     lead:{ pose:[ ['s68:frog@-0.2','think'], ['s70:slow@-0.2','anx'] ] },
@@ -18,5 +17,5 @@ SCENES.push(
     p:{ nodes:[ { label:'persecution', icon:'flame', at:'s72:persecution@-0.2' },
                 { label:'begins slowly', icon:'hourglass', at:'s73:slowly@-0.2' },
                 { label:'dark rooms', icon:'lock', at:'s73:hiding@-0.2' },
-                { label:'Rwanda', icon:'church', at:'s74:rwanda@-0.2' } ] } }
+                { label:'Rwanda', icon:'rwanda', at:'s74:rwanda@-0.2' } ] } }
 );

@@ -24,8 +24,9 @@ SCENES.push(
                   ['s122:embrace@-0.2','hold'], ['s123:follow@-0.2','arms-crossed'] ] },
     p:{ items:[ { text:'stop thumping', at:'s121:thumping@-0.2', mark:'cross' },
                 { text:'carry your cross', at:'s121:carrying@-0.2', mark:'tick', hl:true, icon:'cross' },
-                { text:'do not be muzzled', at:'s123:follow@-0.2', mark:'cross', icon:'handstop' } ] },
-    extras:[ { img:'logo', pos:'tr', w:300, write:false, at:'s121:stop@-0.2' } ] },
+                { text:'do not be muzzled', at:'s123:follow@-0.2', mark:'cross' } ] },
+    extras:[ { img:'logo', pos:'tr', w:300, write:false, at:'s121:stop@-0.2' },
+             { icon:'zip-lips', x:1600, y:720, size:130, at:'s123:follow@-0.2' } ] },
 
   { from:'s125', to:'s125', template:'verdict', headline:'', lead:{ slot:'C' },
     p:{ text:'You either die or quit', at:'s125:you@-0.1', pose:'preach' },

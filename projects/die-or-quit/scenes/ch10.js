@@ -8,11 +8,9 @@ SCENES.push(
              { text:'not silent', x:420, y:820, size:40, at:'s103:silent@-0.2' },
              { text:'continue the mission', x:1500, y:760, size:40, at:'s104:mission@-0.2' } ] },
 
-  { from:'s105', to:'s106', template:'story', headline:'Whisper?', lead:false,
-    p:{ people:[ { who:'man', pose:'say', x:850, face:1, at:'s105:question@-0.2' },
-                  { who:'man', pose:'idle', x:1050, face:-1, at:'s105:question@-0.2' } ],
-        },
-    extras:[ { text:'...', x:980, y:300, size:60, at:'s106:whisper@-0.2' } ] },
+  { from:'s105', to:'s106', template:'focus', headline:'Whisper?', lead:false,
+    p:{ icon:'zip-lips', x:1100, size:230, at:'s105:question@-0.2',
+        label:'zipped', labelAt:'s106:whisper@-0.2' } },
 
   { from:'s107', to:'s108', template:'title',
     p:{ text:'Conclusion', sub:'Are you willing to die?',

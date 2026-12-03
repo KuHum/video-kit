@@ -18,11 +18,10 @@ SCENES.push(
 
   { from:'s95', to:'s98', template:'story', headline:'Flee to another city', lead:false,
     p:{ people:[ { name:'a disciple', who:'man', pose:'run+speed', x:1000, face:1, at:'s95:flee@-0.2' } ],
-        place:'church', placeX:1650, placeSize:190, placeAt:'s97:city@-0.2' },
+        place:'city', placeX:1650, placeSize:210, placeAt:'s97:city@-0.2' },
     extras:[ { text:'Jerusalem', x:380, y:760, size:44, at:'s98:jerusalem@-0.2' } ] },
 
-  { from:'s99', to:'s99', template:'story', headline:'Paul escaped', lead:false,
-    p:{ people:[ { name:'Paul', who:'scribe', pose:'idle', x:1100, face:1, at:'s99:paul@-0.2' } ] },
-    extras:[ { arrow:[1280, 500, 1280, 760], at:'s99:lowered@-0.2' },
-             { text:'a basket', x:1480, y:700, size:44, at:'s99:basket@-0.2' } ] }
+  { from:'s99', to:'s99', template:'focus', headline:'Paul escaped', lead:false,
+    p:{ icon:'paul-basket', x:1100, size:230, at:'s99:lowered@-0.2',
+        label:'Paul in a basket', labelAt:'s99:lowered@-0.1' } }
 );

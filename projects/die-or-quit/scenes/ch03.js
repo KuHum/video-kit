@@ -3,14 +3,14 @@ SCENES.push(
   { from:'s19', to:'s20', template:'compare', headline:'A safe distance',
     lead:{ pose:[ ['s19:love@-0.2','point'], ['s20:courage@-0.2','think'] ] },
     p:{ left:{ title:'love him more', icon:'heart', at:'s19:love@-0.2' },
-        right:{ title:'a safe distance', icon:'glasses', sub:'courage from afar', at:'s19:failed@-0.2' } } },
+        right:{ title:'a safe distance', icon:'hand-distance', sub:'courage from afar', at:'s19:failed@-0.2' } } },
 
   { from:'s21', to:'s22', template:'compare', headline:'Mr. Talkative', lead:false,
     p:{ left:{ title:'the lips', at:'s21:talkative@-0.2' },
         right:{ title:'the document', at:'s21:reformed@-0.2' } },
     extras:[ { icon:'lips', x:450, y:590, size:130, at:'s21:talkative@-0.2' },
              { icon:'scrolltext', x:1470, y:590, size:120, at:'s21:reformed@-0.2' },
-             { text:'solas, five points, confessions', x:1470, y:780, size:36, at:'s22:confessions@-0.2' } ] },
+             ] },
 
   { from:'s23', to:'s23', template:'focus', lead:{ pose:[ ['s23:common@-0.2','arms-crossed'] ] },
     p:{ icon:'house', at:'s23:comfortable@-0.2', label:'common lives', labelAt:'s23:seep@-0.2',
@@ -34,7 +34,7 @@ SCENES.push(
              { text:'money', x:1600, y:820, size:40, at:'s28:money@-0.1' } ] },
 
   { from:'s29', to:'s30', template:'chain', headline:'Even to our own camp', lead:false,
-    p:{ nodes:[ { label:'the cancer', icon:'bug', at:'s29:cancer@-0.2' },
+    p:{ nodes:[ { label:'the cancer', icon:'cell', at:'s29:cancer@-0.2' },
                 { label:'our own camp', icon:'church', at:'s29:camp@-0.2' },
                 { label:'their theology', icon:'book', at:'s30:theology@-0.2' },
                 { label:'not their scars', icon:'heart-crack', at:'s30:scars@-0.2' } ] } }

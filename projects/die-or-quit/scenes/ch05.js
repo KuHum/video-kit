@@ -3,7 +3,7 @@ SCENES.push(
   { from:'s39', to:'s40', template:'story', headline:'The archbishop', lead:false,
     p:{ people:[ { name:'Kazimba Mugalu', who:'official', pose:'hold', x:1100, face:1, at:'s39:kazimba@-0.3' } ],
         bubble:{ from:0, text:'the Nathan approach', at:'s39:nathan@-0.2' } },
-    extras:[ { icon:'bishop-mitre', x:1100, y:292, size:100, at:'s39:archbishop@-0.2' },
+    extras:[ { icon:'face-kazimba', x:800, y:420, size:120, at:'s39:archbishop@-0.2' },
              { text:'unwise', x:460, y:760, size:44, col:'gray', at:'s40:unwise@-0.2' } ] },
 
   { from:'s41', to:'s41', template:'compare', headline:'Mocked his predecessor', lead:{ slot:'C' },
@@ -19,7 +19,8 @@ SCENES.push(
   { from:'s43', to:'s44', template:'story', headline:'More alive than the living', lead:false,
     p:{ people:[ { name:'Janani Luwum', who:'elder', pose:'stop', x:800, face:1, at:'s43:luwum@-0.2' },
                   { name:'Idi Amin', who:'official', pose:'recoil', x:1250, face:-1, at:'s43:alive@-0.2' } ] },
-    extras:[ { icon:'gun', x:1300, y:560, size:55, at:'s44:murderous@-0.1' } ] },
+    extras:[ { icon:'gun', x:1300, y:560, size:55, at:'s44:murderous@-0.1' },
+             { icon:'face-amin', x:1600, y:330, size:95, at:'s43:alive@-0.2' } ] },
 
   { from:'s45', to:'s46', template:'compare', headline:'Two rivals', lead:{ slot:'C' },
     p:{ left:{ title:'self-preservation', at:'s45:self-preservation@-0.2' },

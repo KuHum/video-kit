@@ -20,7 +20,7 @@ SCENES.push(
 
   { from:'s38', to:'s38', template:'chain', headline:'Safety first', lead:false,
     p:{ nodes:[ { label:'safety', icon:'shield', at:'s38:safety@-0.2' },
-                { label:'bold against sin', icon:'flame', at:'s38:bold@-0.2' },
+                { label:'bold against sin', icon:'lion', at:'s38:bold@-0.2' },
                 { label:'justifications', icon:'question', at:'s38:justifications@-0.2' },
                 { label:'sword', icon:'sword', at:'s38:sword@-0.2' } ] } }
 );

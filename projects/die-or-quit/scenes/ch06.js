@@ -3,6 +3,7 @@ SCENES.push(
   { from:'s52', to:'s53', template:'story', headline:'Bunyan’s prison', lead:false,
     p:{ people:[ { name:'John Bunyan', who:'scribe', pose:'idle', x:1100, face:-1, at:'s52:bunyan@-0.2' } ] },
     extras:[ { icon:'chains', x:1100, y:700, size:85, at:'s52:bunyan@-0.1' },
+             { icon:'face-bunyan', x:1480, y:330, size:95, at:'s52:bunyan@-0.2' },
              { icon:'scrolltext', x:1520, y:650, size:80, at:'s53:grace@-0.2' },
              { text:'Grace Abounding', x:1520, y:790, size:40, at:'s53:grace@-0.1' } ] },
 
