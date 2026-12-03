@@ -32,10 +32,10 @@ SCENES.push(
     p:{ text:'When Family Takes the First Place', at:'s47:family@-0.1' } },
 
   { from:'s48', to:'s51', template:'story', headline:'First place?', lead:false,
-    p:{ place:'house', placeX:300, placeSize:180, placeAt:'s48:families@-0.2',
-        people:[ { who:'man', pose:'idle', x:800, face:1, at:'s48:families@-0.2' },
-                  { who:'woman', pose:'idle', x:1020, face:-1, at:'s48:families@-0.2' },
-                  { who:'child', pose:'idle', x:1210, face:1, at:'s48:families@-0.2' },
-                  { who:'child', pose:'idle', x:1350, face:-1, at:'s48:families@-0.2' } ] },
+    p:{ place:'house', placeX:300, placeSize:180, placeAt:'s48:many@-0.2',
+        people:[ { who:'man', pose:'idle', x:800, face:1, at:'s48:many@-0.2' },
+                  { who:'woman', pose:'idle', x:1020, face:-1, at:'s48:many@-0.2' },
+                  { who:'child', pose:'idle', x:1210, face:1, at:'s48:many@-0.2' },
+                  { who:'child', pose:'idle', x:1350, face:-1, at:'s48:many@-0.2' } ] },
     extras:[ { icon:'question', x:900, y:330, size:55, at:'s51:children@-0.2' } ] }
 );

@@ -15,11 +15,11 @@ SCENES.push(
 
   { from:'s82', to:'s85', template:'story', headline:'All the prophets', lead:false,
     p:{ people:[
-         { who:'elder', pose:'idle', x:260, face:1, at:'s82:prophets@-0.2' },
-         { who:'elder', pose:'point', x:520, face:1, at:'s82:prophets@-0.2' },
-         { who:'scribe', pose:'idle', x:780, face:1, at:'s82:prophets@-0.2' },
-         { who:'elder', pose:'say', x:1040, face:1, at:'s82:prophets@-0.2' },
-         { who:'scribe', pose:'point', x:1300, face:1, at:'s82:prophets@-0.2' },
-         { who:'elder', pose:'say', x:1560, face:1, at:'s82:prophets@-0.2' } ] },
+         { who:'elder', pose:'idle', x:260, face:1, at:'s82' },
+         { who:'elder', pose:'point', x:520, face:1, at:'s82' },
+         { who:'scribe', pose:'idle', x:780, face:1, at:'s82' },
+         { who:'elder', pose:'say', x:1040, face:1, at:'s82' },
+         { who:'scribe', pose:'point', x:1300, face:1, at:'s82' },
+         { who:'elder', pose:'say', x:1560, face:1, at:'s82' } ] },
     extras:[ { text:'truth to power', x:960, y:300, size:44, hl:true, at:'s84:power@-0.2' } ] }
 );
